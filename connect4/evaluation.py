@@ -1,46 +1,93 @@
 """Evaluation functions for depth-limited search.
 
-Each function takes (board, player) and returns a number: higher is better
-for `player`. Minimax and alpha-beta pick one by name, e.g.
-AlphaBetaAgent(depth=4, evaluation="center").
+Each function takes (pos, player), where pos is a bitboard Position, and
+returns a number: higher is better for `player`. Minimax and alpha-beta pick
+one by name, e.g. AlphaBetaAgent(depth=4, evaluation="center").
 
-The Evaluation experiment plays these against each other at equal depths.
+The Evaluation experiment plays these against each other at equal depths:
+    center  weak    pieces in the center column only
+    window  medium  counts the 69 four-cell windows (weights from the notes)
+    tuned   strong  window + Allis-style threat parity (first version; it is
+                    meant to be revised after studying lost games)
+
+Real wins and losses are scored by the search itself, not here.
 """
 
 from __future__ import annotations
 
-from .game import COLS, EMPTY, WINDOWS, other, window_values  # noqa: F401
+from .bitboard import (BOARD_MASK, CENTER_MASK, EVEN_ROWS_MASK, ODD_ROWS_MASK,
+                       WINDOW_MASKS)
+from .game import PLAYER1
+
+# Window weights from the project notes. Tune these.
+THREE_MINE = 5        # 3 mine + 1 empty
+TWO_MINE = 2          # 2 mine + 2 empty
+THREE_THEIRS = -4     # 3 theirs + 1 empty
+CENTER_PIECE = 3      # each of my pieces in the center column
+
+# Threat weights for the tuned evaluation
+GOOD_THREAT = 8       # a threat on a row with the parity that favors its owner
+OTHER_THREAT = 3
 
 
-def center_count(board, player) -> float:
-    """Weak evaluation: my pieces in the center column minus theirs.
+def center_count(pos, player) -> float:
+    """Weak evaluation: my center-column pieces minus the opponent's."""
+    me, opp = pos.bb[player], pos.bb[3 - player]
+    return (me & CENTER_MASK).bit_count() - (opp & CENTER_MASK).bit_count()
 
-    TODO
+
+def window_score(pos, player) -> float:
+    """Medium evaluation: score every four-cell window that only one side uses."""
+    me, opp = pos.bb[player], pos.bb[3 - player]
+    score = CENTER_PIECE * (me & CENTER_MASK).bit_count()
+    for w in WINDOW_MASKS:
+        m = (me & w).bit_count()
+        o = (opp & w).bit_count()
+        if o == 0:
+            if m == 3:
+                score += THREE_MINE
+            elif m == 2:
+                score += TWO_MINE
+        elif m == 0 and o == 3:
+            score += THREE_THEIRS
+    return score
+
+
+def _good_rows(player: int) -> int:
+    """Allis: the first player wants threats on odd rows (1, 3, 5 counted from
+    the bottom), the second player on even rows (2, 4, 6)."""
+    return ODD_ROWS_MASK if player == PLAYER1 else EVEN_ROWS_MASK
+
+
+def tuned(pos, player) -> float:
+    """Window score plus threats: an empty cell that would complete four.
+
+    Threats are counted once per cell (not per window) and weighted by
+    whether their row parity favors their owner, following Allis (1988).
+    First version: revise the weights from the failure analysis.
     """
-    raise NotImplementedError
-
-
-def window_score(board, player) -> float:
-    """Medium evaluation: score all 69 four-cell windows (see game.WINDOWS).
-
-    Starting weights from the project notes (tune these):
-        3 mine + 1 empty      +5
-        2 mine + 2 empty      +2
-        3 theirs + 1 empty    -4
-        each of my pieces in the center column  +3
-
-    TODO
-    """
-    raise NotImplementedError
-
-
-def tuned(board, player) -> float:
-    """Third evaluation, built from failure analysis of lost games
-    (for example Allis's odd/even threat rules).
-
-    TODO
-    """
-    raise NotImplementedError
+    me, opp = pos.bb[player], pos.bb[3 - player]
+    empty = BOARD_MASK & ~(me | opp)
+    score = CENTER_PIECE * (me & CENTER_MASK).bit_count()
+    my_threats = opp_threats = 0
+    for w in WINDOW_MASKS:
+        m = (me & w).bit_count()
+        o = (opp & w).bit_count()
+        if o == 0:
+            if m == 3:
+                score += THREE_MINE
+                my_threats |= w & empty
+            elif m == 2:
+                score += TWO_MINE
+        elif m == 0 and o == 3:
+            score += THREE_THEIRS
+            opp_threats |= w & empty
+    mine_good, theirs_good = _good_rows(player), _good_rows(3 - player)
+    score += GOOD_THREAT * (my_threats & mine_good).bit_count()
+    score += OTHER_THREAT * (my_threats & ~mine_good).bit_count()
+    score -= GOOD_THREAT * (opp_threats & theirs_good).bit_count()
+    score -= OTHER_THREAT * (opp_threats & ~theirs_good).bit_count()
+    return score
 
 
 EVALUATIONS = {

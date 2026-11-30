@@ -7,58 +7,78 @@ We build Connect 4 agents in plain Python and test which pays off most: deeper a
 
 ## Quick start
 
+Run everything from this folder (`cs4100-connect4-ai`).
+
 ```bash
 pip install -r requirements.txt
-python -m connect4.play                  # person vs person in the terminal
-python -m connect4.play --p2 random      # person vs the random agent
-python -m pytest                         # engine tests + sanity positions
+python3 -m connect4.play                       # person vs person in the terminal
+python3 -m connect4.play --p2 alphabeta:depth=6  # play against alpha-beta
+python3 -m pytest                              # all tests
 ```
 
 Any agent can play either side. Pass options after a colon:
 
 ```bash
-python -m connect4.play --p2 alphabeta:depth=6
-python -m connect4.play --p1 mcts:simulations=1000 --p2 alphabeta:depth=4,evaluation=center
-python -m connect4.tournament alphabeta:depth=4 random --openings 50
+python3 -m connect4.play --p1 mcts:simulations=1000 --p2 alphabeta:depth=4,evaluation=center
+python3 -m connect4.tournament alphabeta:depth=4 random --openings 50
 ```
 
 ## Agents
-- Random and greedy baselines
-- Minimax and alpha-beta pruning with center-first move ordering
-- Monte Carlo tree search with UCB1
 
-| Part | File | Status |
+| Agent | Spec | Options |
 |---|---|---|
-| Board and rules | `connect4/game.py` | done |
-| Game runner | `connect4/runner.py` | done |
-| Terminal game | `connect4/play.py` | done |
-| Human player | `connect4/agents/human.py` | done |
-| Random baseline | `connect4/agents/random_agent.py` | done |
-| Greedy baseline | `connect4/agents/greedy.py` | stub |
-| Minimax | `connect4/agents/minimax.py` | stub |
-| Alpha-beta | `connect4/agents/alphabeta.py` | stub |
-| MCTS (UCB1) | `connect4/agents/mcts.py` | stub |
-| Evaluation functions | `connect4/evaluation.py` | stub |
-| Tournament (openings, swapped sides, CI) | `connect4/tournament.py` | basic version works |
+| Human (terminal) | `human` | |
+| Random | `random` | `seed` |
+| Greedy: win now, else block, else random | `greedy` | `seed` |
+| Minimax | `minimax` | `depth`, `evaluation`, `ordered` |
+| Alpha-beta | `alphabeta` | `depth`, `evaluation`, `ordered` |
+| MCTS with UCB1 | `mcts` | `simulations`, `c` (default √2), `seed` |
 
-Stubs raise `NotImplementedError`. Their sanity tests are skipped until they're written, and then they have to pass.
+`evaluation` is `center` (center-column count), `window` (the 69 four-cell windows, default) or `tuned` (window plus Allis-style odd/even threats; first version, to be revised from failure analysis). `ordered=true` (default) tries columns center-first.
+
+Search agents convert the NumPy board to a bitboard (`connect4/bitboard.py`) once per move. That makes alpha-beta at depth 8 about 0.4 s per move and MCTS about 25 µs per simulation. `tests/test_bitboard.py` checks the bitboard against `game.py` on 300 random games.
+
+## Experiments
+
+Each script writes per-game CSVs, a summary CSV and a figure to `results/`. All games start from the shared openings in `data/openings.json`, each played twice with sides swapped. 95% confidence intervals are computed over opening pairs. Pass `--help` for smaller runs.
+
+| Experiment | Command | Status |
+|---|---|---|
+| Pruning: nodes and time, minimax vs alpha-beta (± ordering), plus the correctness check | `python3 -m connect4.experiments.pruning` | **done** |
+| First tournament: round-robin of random, greedy, alpha-beta d4/d6, MCTS 1,000 | `python3 -m connect4.experiments.round_robin` | **done** |
+| Evaluation: center vs window vs tuned at depths 2, 4, 6, 8 | `python3 -m connect4.experiments.evaluation` | script ready |
+| Simulations: MCTS 100–10,000 sims vs alpha-beta depths 2–8 | `python3 -m connect4.experiments.simulations` | script ready |
+| Accuracy: moves on [connect4-pons-eval](https://huggingface.co/datasets/davidquarel/connect4-pons-eval) solver-labeled positions | `python3 -m connect4.experiments.accuracy --download`, then without `--download` | script ready, dataset not downloaded |
+
+### First results
+
+**Pruning** (20 positions, window evaluation): alpha-beta returned the same root value as minimax on every position at depths 1–6, and the same move with center-first ordering. Mean nodes per move:
+
+| Depth | Minimax | Alpha-beta, left-to-right | Alpha-beta, center-first |
+|---|---|---|---|
+| 4 | 2,613 | 722 | 378 |
+| 6 | 117,350 | 12,863 | 5,609 |
+| 8 | – | 209,168 | 89,711 |
+
+Minimax grows by about 6.7× per ply, close to the branching factor of 7. Center-first alpha-beta grows by about 3.3–4.5× (alternating between odd and even depths), so at depth 6 it searches 21× fewer nodes than minimax.
+
+**First tournament** (100 games per pair): mean score against the field was alpha-beta d6 0.834, alpha-beta d4 0.718, MCTS 1,000 0.691, greedy 0.235, random 0.022. Alpha-beta d4 vs MCTS 1,000 was 0.565 (95% CI 0.47–0.66), so too close to call yet.
 
 ## Layout
 
 ```
 connect4/
-  game.py            board as a 6x7 NumPy array, moves, win check, the 69 windows
-  evaluation.py      center count, window score, tuned (picked by name)
+  game.py            readable board (6x7 NumPy array), moves, win check, the 69 windows
+  bitboard.py        fast board used inside the search agents
+  evaluation.py      center, window, tuned
   runner.py          play_game(agent1, agent2) -> GameResult (winner, moves, nodes, times)
   play.py            interactive terminal game
-  tournament.py      shared openings, each played twice with sides swapped
-  agents/
-    base.py          Agent interface: get_move(board, player) -> column
-    __init__.py      registry + make_agent("name:key=value")
-    human.py  random_agent.py  greedy.py  minimax.py  alphabeta.py  mcts.py
-tests/
-  test_game.py       rules and engine
-  test_sanity.py     win in 1, must block, win in 3
+  tournament.py      openings, matchups (parallel), CIs over opening pairs, CSV output
+  agents/            base.py (interface), human, random, greedy, minimax, alphabeta, mcts
+  experiments/       pruning, round_robin, evaluation, simulations, accuracy
+data/openings.json   200 saved 4-ply openings (experiments use the first 50)
+results/             CSVs and figures
+tests/               engine, bitboard, sanity positions, alpha-beta == minimax
 ```
 
 ## Adding an agent
@@ -66,10 +86,4 @@ tests/
 1. Subclass `Agent` in `connect4/agents/`, implement `get_move(board, player)`, and do `self.nodes += 1` for every board you examine.
 2. Add one line to `AGENTS` in `connect4/agents/__init__.py`.
 
-It then works in `play.py`, `tournament.py` and the sanity tests.
-
-## Experiments
-- **Pruning:** nodes and time per move, minimax vs alpha-beta
-- **Evaluation:** three evaluation functions at equal depths
-- **Simulations:** MCTS at different simulation counts against alpha-beta
-- **Accuracy:** moves on solver-labeled positions from [connect4-pons-eval](https://huggingface.co/datasets/davidquarel/connect4-pons-eval)
+It then works in `play.py`, `tournament.py` and the experiments.

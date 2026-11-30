@@ -1,103 +1,185 @@
 """Matchups between agents, for the experiments.
 
-Plan from the proposal:
-  * Every game starts from a shared list of 50 random openings.
+Design (from the proposal):
+  * Every game starts from a shared list of 50 random openings (saved in
+    data/openings.json so every experiment uses the same ones).
   * Each opening is played twice with sides swapped (100 games per matchup),
     because deterministic agents would otherwise replay the same game.
-  * Score = win 1, draw 0.5, loss 0, reported with a 95% confidence interval.
+  * Score = win 1, draw 0.5, loss 0. The 95% confidence interval is computed
+    over opening PAIRS, since the two games of a pair are not independent.
 
-    python -m connect4.tournament random random --games 20
+    python -m connect4.tournament alphabeta:depth=4 random
+    python -m connect4.tournament mcts:simulations=1000 alphabeta:depth=4 --out results/x.csv
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
+import json
 import math
+import os
 import random
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
-
-import numpy as np
+from pathlib import Path
+from statistics import mean, stdev
 
 from .agents import make_agent
 from .game import board_from_moves, valid_moves, winner
-from .runner import GameResult, play_game
+from .runner import play_game
+
+ROOT = Path(__file__).resolve().parent.parent
+OPENINGS_FILE = ROOT / "data" / "openings.json"
+RESULTS_DIR = ROOT / "results"
 
 
-def make_openings(n: int = 50, plies: int = 4, seed: int = 0) -> list[list[int]]:
-    """n distinct random openings of `plies` moves each, none already decided.
+# ------------------------------------------------------------------ openings
 
-    TODO: decide on plies and save the list to a file so every experiment
-    uses the same openings.
-    """
+def make_openings(n: int = 50, plies: int = 4, seed: int = 0) -> list[str]:
+    """n distinct random openings of `plies` moves, none already decided."""
     rng = random.Random(seed)
-    seen, openings = set(), []
-    while len(openings) < n:
-        board, moves = board_from_moves([]), []
+    seen: list[str] = []
+    while len(seen) < n:
+        moves = ""
         for _ in range(plies):
-            col = rng.choice(valid_moves(board))
-            moves.append(col)
-            board = board_from_moves(moves)
-        if winner(board) is None and tuple(moves) not in seen:
-            seen.add(tuple(moves))
-            openings.append(moves)
-    return openings
+            moves += str(rng.choice(valid_moves(board_from_moves(moves))))
+        if winner(board_from_moves(moves)) is None and moves not in seen:
+            seen.append(moves)
+    return seen
+
+
+def load_openings(n: int = 50) -> list[str]:
+    """The shared opening list (created on first use), first n entries."""
+    if not OPENINGS_FILE.exists():
+        OPENINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        OPENINGS_FILE.write_text(json.dumps(
+            {"plies": 4, "seed": 0, "openings": make_openings(200, 4, 0)}, indent=1))
+    openings = json.loads(OPENINGS_FILE.read_text())["openings"]
+    if n > len(openings):
+        raise ValueError(f"only {len(openings)} saved openings")
+    return openings[:n]
+
+
+# ------------------------------------------------------------------ games
+
+def play_one(job: tuple) -> dict:
+    """Play one game. Top-level so worker processes can run it."""
+    spec_a, spec_b, opening_id, moves, a_is_p1, seed = job
+    a, b = make_agent(spec_a), make_agent(spec_b)
+    for agent in (a, b):                     # vary random agents per game, reproducibly
+        if hasattr(agent, "rng"):
+            agent.rng.seed(seed)
+    p1, p2 = (a, b) if a_is_p1 else (b, a)
+    result = play_game(p1, p2, board=board_from_moves(moves))
+    pa, pb = (1, 2) if a_is_p1 else (2, 1)
+    return {
+        "a": spec_a, "b": spec_b, "opening": opening_id, "opening_moves": moves,
+        "a_is_p1": int(a_is_p1), "winner": result.winner, "a_score": result.score(pa),
+        "plies": len(moves) + len(result.moves), "moves": "".join(map(str, result.moves)),
+        "a_time": mean(result.times[pa]) if result.times[pa] else 0.0,
+        "b_time": mean(result.times[pb]) if result.times[pb] else 0.0,
+        "a_nodes": mean(result.nodes[pa]) if result.nodes[pa] else 0.0,
+        "b_nodes": mean(result.nodes[pb]) if result.nodes[pb] else 0.0,
+    }
 
 
 @dataclass
 class MatchupResult:
     a: str
     b: str
-    games: list[GameResult] = field(default_factory=list)
-    a_scores: list[float] = field(default_factory=list)  # A's score in each game
+    rows: list[dict] = field(default_factory=list)
 
     @property
     def score(self) -> float:
-        return sum(self.a_scores) / len(self.a_scores)
+        return mean(r["a_score"] for r in self.rows)
+
+    def pair_scores(self) -> list[float]:
+        pairs: dict[int, list[float]] = {}
+        for r in self.rows:
+            pairs.setdefault(r["opening"], []).append(r["a_score"])
+        return [mean(v) for v in pairs.values()]
 
     def confidence_interval(self, z: float = 1.96) -> tuple[float, float]:
-        """Normal-approximation 95% CI on A's mean score.
+        """95% CI on A's mean score, treating each opening pair as one sample."""
+        ps = self.pair_scores()
+        half = z * stdev(ps) / math.sqrt(len(ps)) if len(ps) > 1 else 0.0
+        return max(0.0, self.score - half), min(1.0, self.score + half)
 
-        TODO: games from the same opening pair are not independent; consider
-        computing the CI over opening pairs instead of single games.
-        """
-        n = len(self.a_scores)
-        mean = self.score
-        sd = float(np.std(self.a_scores, ddof=1)) if n > 1 else 0.0
-        half = z * sd / math.sqrt(n) if n else 0.0
-        return mean - half, mean + half
+    def summary(self) -> dict:
+        lo, hi = self.confidence_interval()
+        n = len(self.rows)
+        wins = sum(r["a_score"] == 1.0 for r in self.rows)
+        draws = sum(r["a_score"] == 0.5 for r in self.rows)
+        return {"a": self.a, "b": self.b, "games": n, "a_wins": wins, "draws": draws,
+                "a_losses": n - wins - draws, "a_score": round(self.score, 4),
+                "ci_low": round(lo, 4), "ci_high": round(hi, 4),
+                "a_time": round(mean(r["a_time"] for r in self.rows), 5),
+                "b_time": round(mean(r["b_time"] for r in self.rows), 5)}
 
 
-def run_matchup(spec_a: str, spec_b: str, openings: list[list[int]]) -> MatchupResult:
-    """Play every opening twice, once with A as player 1 and once as player 2."""
-    out = MatchupResult(spec_a, spec_b)
-    for moves in openings:
-        start = board_from_moves(moves)
+def default_workers() -> int:
+    return max(1, (os.cpu_count() or 2) - 1)
+
+
+def run_jobs(jobs: list[tuple], workers: int) -> list[dict]:
+    if workers <= 1:
+        return [play_one(j) for j in jobs]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(play_one, jobs, chunksize=1))
+
+
+def matchup_jobs(spec_a: str, spec_b: str, openings: list[str], seed: int = 0) -> list[tuple]:
+    jobs = []
+    for i, moves in enumerate(openings):
         for a_is_p1 in (True, False):
-            a, b = make_agent(spec_a), make_agent(spec_b)
-            p1, p2 = (a, b) if a_is_p1 else (b, a)
-            result = play_game(p1, p2, board=start)
-            out.games.append(result)
-            out.a_scores.append(result.score(1 if a_is_p1 else 2))
-    return out
+            jobs.append((spec_a, spec_b, i, moves, a_is_p1, seed * 100_003 + 2 * i + int(a_is_p1)))
+    return jobs
+
+
+def run_matchup(spec_a: str, spec_b: str, openings: list[str],
+                workers: int = 1, seed: int = 0) -> MatchupResult:
+    """Play every opening twice, once with A as player 1 and once as player 2."""
+    return MatchupResult(spec_a, spec_b, run_jobs(matchup_jobs(spec_a, spec_b, openings, seed), workers))
+
+
+def run_matchups(pairs: list[tuple[str, str]], openings: list[str],
+                 workers: int = 1, seed: int = 0) -> list[MatchupResult]:
+    """Several matchups at once, sharing one worker pool (faster than one by one)."""
+    jobs = [j for a, b in pairs for j in matchup_jobs(a, b, openings, seed)]
+    rows = run_jobs(jobs, workers)
+    out = {(a, b): MatchupResult(a, b) for a, b in pairs}
+    for r in rows:
+        out[(r["a"], r["b"])].rows.append(r)
+    return [out[p] for p in pairs]
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run one matchup from shared openings.")
+    parser = argparse.ArgumentParser(description="Run one matchup from the shared openings.")
     parser.add_argument("a", help='agent A spec, e.g. "alphabeta:depth=4"')
     parser.add_argument("b", help="agent B spec")
     parser.add_argument("--openings", type=int, default=50, help="number of openings (games = 2x this)")
-    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--workers", type=int, default=default_workers())
+    parser.add_argument("--out", help="CSV file for per-game rows")
     args = parser.parse_args(argv)
 
-    res = run_matchup(args.a, args.b, make_openings(args.openings, seed=args.seed))
-    lo, hi = res.confidence_interval()
-    wins = sum(s == 1.0 for s in res.a_scores)
-    draws = sum(s == 0.5 for s in res.a_scores)
-    losses = len(res.a_scores) - wins - draws
-    print(f"{args.a} vs {args.b}: {len(res.a_scores)} games")
-    print(f"  A wins {wins}, draws {draws}, losses {losses}")
-    print(f"  A score {res.score:.3f}  (95% CI {lo:.3f} to {hi:.3f})")
-    # TODO: write per-game rows (moves, nodes, times) to results/*.csv for plotting.
+    res = run_matchup(args.a, args.b, load_openings(args.openings), args.workers)
+    s = res.summary()
+    print(f"{args.a} vs {args.b}: {s['games']} games")
+    print(f"  A wins {s['a_wins']}, draws {s['draws']}, losses {s['a_losses']}")
+    print(f"  A score {s['a_score']:.3f}  (95% CI {s['ci_low']:.3f} to {s['ci_high']:.3f}, over opening pairs)")
+    print(f"  avg time per move: A {s['a_time']:.3f}s, B {s['b_time']:.3f}s")
+    if args.out:
+        write_csv(Path(args.out), res.rows)
+        print(f"  per-game rows written to {args.out}")
     return 0
 
 
