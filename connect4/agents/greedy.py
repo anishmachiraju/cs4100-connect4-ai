@@ -23,4 +23,19 @@ class GreedyAgent(Agent):
         self.rng = random.Random(seed)
 
     def get_move(self, board, player) -> int:
-        raise NotImplementedError("GreedyAgent.get_move is not written yet")
+        moves = valid_moves(board)
+        opponent = other(player)
+
+        for col in moves:
+            self.nodes += 1
+            new_board = make_move(board, col, player)
+            if check_win(new_board, player):
+                return col
+
+        for col in moves:
+            self.nodes += 1
+            new_board = make_move(board, col, opponent)
+            if check_win(new_board, opponent):
+                return col
+
+        return self.rng.choice(moves)
