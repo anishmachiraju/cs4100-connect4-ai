@@ -46,9 +46,9 @@ Each script writes per-game CSVs, a summary CSV and a figure to `results/`. All 
 |---|---|---|
 | Pruning: nodes and time, minimax vs alpha-beta (± ordering), plus the correctness check | `python3 -m connect4.experiments.pruning` | **done** |
 | First tournament: round-robin of random, greedy, alpha-beta d4/d6, MCTS 1,000 | `python3 -m connect4.experiments.round_robin` | **done** |
-| Evaluation: center vs window vs tuned at depths 2, 4, 6, 8 | `python3 -m connect4.experiments.evaluation` | script ready |
-| Simulations: MCTS 100–10,000 sims vs alpha-beta depths 2–8 | `python3 -m connect4.experiments.simulations` | script ready |
-| Accuracy: moves on [connect4-pons-eval](https://huggingface.co/datasets/davidquarel/connect4-pons-eval) solver-labeled positions | `python3 -m connect4.experiments.accuracy --download`, then without `--download` | script ready, dataset not downloaded |
+| Evaluation: center vs window vs tuned at depths 2, 4, 6, 8 | `python3 -m connect4.experiments.evaluation` | **done** |
+| Simulations: MCTS 100–10,000 sims vs alpha-beta depths 2–8 | `python3 -m connect4.experiments.simulations` | **done** |
+| Accuracy: moves on [connect4-pons-eval](https://huggingface.co/datasets/davidquarel/connect4-pons-eval) solver-labeled positions | `python3 -m connect4.experiments.accuracy --download`, then without `--download` | **done** |
 
 ### First results
 
@@ -63,6 +63,12 @@ Each script writes per-game CSVs, a summary CSV and a figure to `results/`. All 
 Minimax grows by about 6.7× per ply, close to the branching factor of 7. Center-first alpha-beta grows by about 3.3–4.5× (alternating between odd and even depths), so at depth 6 it searches 21× fewer nodes than minimax.
 
 **First tournament** (100 games per pair): mean score against the field was alpha-beta d6 0.834, alpha-beta d4 0.718, MCTS 1,000 0.691, greedy 0.235, random 0.022. Alpha-beta d4 vs MCTS 1,000 was 0.565 (95% CI 0.47–0.66), so too close to call yet.
+
+**Evaluation** (100 games per cell): window beat center 0.65–0.69 at every depth from 2 to 8, so the gap does not shrink with depth in games. Tuned vs window was 0.49, 0.47, 0.49 and 0.59 (CI 0.50–0.67) at depths 2, 4, 6 and 8.
+
+**Simulations** (100 games per cell): MCTS 3,000 beats alpha-beta d2 and d4, and MCTS 10,000 is even with d6 (0.51), but needs about 10× the time per move. At roughly equal time per move, MCTS scores 0.12 vs d4, 0.27 vs d6 and 0.44 vs d8.
+
+**Accuracy** (5,837 solver-labeled winning positions; a random move keeps the win 37% of the time): alpha-beta d2/d4/d6 with window 0.88/0.91/0.91, with center 0.82/0.86/0.88; MCTS 100/300/1,000/3,000 0.85/0.89/0.92/0.93. Every agent is weakest in the opening (plies 2–12).
 
 ## Layout
 
