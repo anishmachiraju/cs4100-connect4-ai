@@ -47,11 +47,12 @@ def main(argv=None) -> int:
     p.add_argument("--depths", type=int, nargs="+", default=[2, 4, 6, 8])
     p.add_argument("--openings", type=int, default=50)
     p.add_argument("--start", type=int, default=0, help="skip this many saved openings")
+    p.add_argument("--rollout", default="random", choices=["random", "greedy"])
     p.add_argument("--workers", type=int, default=default_workers())
     a = p.parse_args(argv)
 
     grid = [(n, d) for d in a.depths for n in a.sims]
-    pairs = [(f"mcts:simulations={n}", f"alphabeta:depth={d}") for n, d in grid]
+    pairs = [(f"mcts:simulations={n},rollout={a.rollout}", f"alphabeta:depth={d}") for n, d in grid]
     results = run_matchups(pairs, load_openings(a.openings, a.start), a.workers)
     summary = []
     for (n, d), r in zip(grid, results):
