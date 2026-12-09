@@ -49,16 +49,16 @@ def make_openings(n: int = 50, plies: int = 4, seed: int = 0) -> list[str]:
     return seen
 
 
-def load_openings(n: int = 50) -> list[str]:
-    """The shared opening list (created on first use), first n entries."""
+def load_openings(n: int = 50, start: int = 0) -> list[str]:
+    """The shared opening list (created on first use), entries start to start+n."""
     if not OPENINGS_FILE.exists():
         OPENINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
         OPENINGS_FILE.write_text(json.dumps(
             {"plies": 4, "seed": 0, "openings": make_openings(200, 4, 0)}, indent=1))
     openings = json.loads(OPENINGS_FILE.read_text())["openings"]
-    if n > len(openings):
+    if start +n > len(openings):
         raise ValueError(f"only {len(openings)} saved openings")
-    return openings[:n]
+    return openings[start:start+n]
 
 
 # ------------------------------------------------------------------ games
@@ -167,11 +167,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("a", help='agent A spec, e.g. "alphabeta:depth=4"')
     parser.add_argument("b", help="agent B spec")
     parser.add_argument("--openings", type=int, default=50, help="number of openings (games = 2x this)")
+    parser.add_argument("--start", type=int, default=0, help="skip this many saved openings")
     parser.add_argument("--workers", type=int, default=default_workers())
     parser.add_argument("--out", help="CSV file for per-game rows")
     args = parser.parse_args(argv)
 
-    res = run_matchup(args.a, args.b, load_openings(args.openings), args.workers)
+    res = run_matchup(args.a, args.b, load_openings(args.openings, args.start), args.workers)
     s = res.summary()
     print(f"{args.a} vs {args.b}: {s['games']} games")
     print(f"  A wins {s['a_wins']}, draws {s['draws']}, losses {s['a_losses']}")

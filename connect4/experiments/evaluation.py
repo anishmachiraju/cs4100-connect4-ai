@@ -51,11 +51,12 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Evaluation experiment")
     p.add_argument("--depths", type=int, nargs="+", default=[2, 4, 6, 8])
     p.add_argument("--openings", type=int, default=50)
+    p.add_argument("--start", type=int, default=0, help="skip this many saved openings")
     p.add_argument("--workers", type=int, default=default_workers())
     a = p.parse_args(argv)
 
     pairs = [(spec(s, d), spec(w, d)) for d in a.depths for s, w in PAIRS]
-    results = run_matchups(pairs, load_openings(a.openings), a.workers)
+    results = run_matchups(pairs, load_openings(a.openings, a.start), a.workers)
     summary = []
     for (sa, sb), r in zip(pairs, results):
         row = r.summary()
