@@ -4,7 +4,8 @@ Each simulation does four steps:
     1. Selection: from the root, keep picking the child with the highest
            UCB1 = wins / visits + c * sqrt(ln(parent.visits) / visits)
     2. Expansion: add one untried move as a new child.
-    3. Simulation (rollout): play random moves until the game ends.
+    3. Simulation (rollout): play moves until the game ends, either random
+           or greedy (win now, else block, else random) with rollout="greedy".
     4. Backpropagation: update wins and visits on every node on the path.
 
 After `simulations` iterations, play the MOST-VISITED child of the root.
@@ -41,12 +42,14 @@ class Node:
 class MCTSAgent(Agent):
     name = "mcts"
 
-    def __init__(self, simulations: int = 1000, c: float = math.sqrt(2), seed: int | None = None) -> None:
+    def __init__(self, simulations: int = 1000, c: float = math.sqrt(2), seed: int | None = None,
+                 rollout: str = "random") -> None:
         super().__init__()
         self.simulations = simulations
         self.c = c
+        self.rollout = rollout
         self.rng = random.Random(seed)
-        self.name = f"mcts(n={simulations}{'' if math.isclose(c, math.sqrt(2)) else f',c={c:g}'})"
+        self.name = f"mcts(n={simulations}{'' if math.isclose(c, math.sqrt(2)) else f',c={c:g}'}{',greedy' if rollout == 'greedy' else ''})"
         self.last_root: Node | None = None   # kept for analysis (visit counts per move)
 
     def get_move(self, board, player) -> int:
@@ -93,11 +96,28 @@ class MCTSAgent(Agent):
         node.children.append(child)
         return child
 
+    def _greedy_move(self, pos: Position) -> int:
+        """Rollout policy: win now, else block, else random."""
+        moves = pos.legal_moves()
+        me = pos.player
+        opp = 3 - me
+        for col in moves:
+            if pos.wins_with(col, me):
+                return col
+        for col in moves:
+            if pos.wins_with(col, opp):
+                return col
+        return self.rng.choice(moves)
+
     def simulate(self, pos: Position) -> int:
-        """Random playout from `pos`. Returns the winner (1 or 2) or 0 for a draw."""
+        """Playout from `pos` (random or greedy, see self.rollout). Returns the winner (1 or 2) or 0 for a draw."""
         choice = self.rng.choice
         while True:
-            pos.play(choice(pos.legal_moves()))
+            if self.rollout == "greedy":
+                col = self._greedy_move(pos)
+            else:
+                col = choice(pos.legal_moves())
+            pos.play(col)
             if pos.last_mover_won():
                 return 3 - pos.player
             if pos.is_full():
