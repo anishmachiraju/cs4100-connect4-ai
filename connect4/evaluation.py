@@ -28,6 +28,7 @@ CENTER_PIECE = 3      # each of my pieces in the center column
 # Threat weights for the tuned evaluation
 GOOD_THREAT = 8       # a threat on a row with the parity that favors its owner
 OTHER_THREAT = 3
+STACKED_THREAT = 50   # two threats on top of each other in one column
 
 
 def center_count(pos, player) -> float:
@@ -87,6 +88,10 @@ def tuned(pos, player) -> float:
     score += OTHER_THREAT * (my_threats & ~mine_good).bit_count()
     score -= GOOD_THREAT * (opp_threats & theirs_good).bit_count()
     score -= OTHER_THREAT * (opp_threats & ~theirs_good).bit_count()
+    my_stacked = my_threats & (my_threats << 1)
+    opp_stacked = opp_threats & (opp_threats << 1)
+    score += STACKED_THREAT * my_stacked.bit_count()
+    score -= STACKED_THREAT * opp_stacked.bit_count()
     return score
 
 
