@@ -56,9 +56,9 @@ def load_openings(n: int = 50, start: int = 0) -> list[str]:
         OPENINGS_FILE.write_text(json.dumps(
             {"plies": 4, "seed": 0, "openings": make_openings(200, 4, 0)}, indent=1))
     openings = json.loads(OPENINGS_FILE.read_text())["openings"]
-    if start +n > len(openings):
+    if start + n > len(openings):
         raise ValueError(f"only {len(openings)} saved openings")
-    return openings[start:start+n]
+    return openings[start:start + n]
 
 
 # ------------------------------------------------------------------ games
