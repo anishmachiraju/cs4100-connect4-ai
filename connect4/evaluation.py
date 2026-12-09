@@ -7,8 +7,8 @@ one by name, e.g. AlphaBetaAgent(depth=4, evaluation="center").
 The Evaluation experiment plays these against each other at equal depths:
     center  weak    pieces in the center column only
     window  medium  counts the 69 four-cell windows (weights from the notes)
-    tuned   strong  window + Allis-style threat parity (first version; it is
-                    meant to be revised after studying lost games)
+    tuned   medium  window + Allis-style threat parity + a stacked-threat
+                    bonus (version 2; see results/tuning_log.md)
 
 Real wins and losses are scored by the search itself, not here.
 """
@@ -65,7 +65,8 @@ def tuned(pos, player) -> float:
 
     Threats are counted once per cell (not per window) and weighted by
     whether their row parity favors their owner, following Allis (1988).
-    First version: revise the weights from the failure analysis.
+    Version 2 adds a bonus for stacked threats (two threats on top of each
+    other in one column), from our lost-game study. See results/tuning_log.md.
     """
     me, opp = pos.bb[player], pos.bb[3 - player]
     empty = BOARD_MASK & ~(me | opp)
