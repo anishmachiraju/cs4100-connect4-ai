@@ -14,3 +14,9 @@ Rule from the milestone: keep a change only if the CI is above 0.5 at depth 4 or
 **Decision:** no version beats window. Following the milestone plan, we report this as a
 negative result. Stacked threats seem too rare to change many games; the bonus helps slightly
 at depth 6 on both sets of openings but not significantly.
+
+## Evaluation rerun with version 2 (12/10)
+
+`python3 -m connect4.experiments.evaluation` with the stacked bonus of 50 (openings 1–50, 100 games per cell).
+Window vs center is unchanged. Tuned vs window: depth 2 0.505 (0.41–0.60), depth 4 0.515 (0.43–0.60),
+depth 6 0.58 (0.48–0.68), depth 8 0.56 (0.47–0.65). Every CI includes 0.5, so the decision above stands.

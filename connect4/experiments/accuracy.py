@@ -14,8 +14,10 @@ is equally lost). A move counts as correct if its score is > 0.
     python3 -m connect4.experiments.accuracy --download    # fetch the file once (~0.6 MB)
     python3 -m connect4.experiments.accuracy
     python3 -m connect4.experiments.accuracy --limit 500   # quick run on a random sample
+    python3 -m connect4.experiments.accuracy --name accuracy_final --agents ...   # extra agents
 
-Writes results/accuracy_moves.csv, results/accuracy.csv, results/accuracy.png.
+Writes results/accuracy_moves.csv, results/accuracy.csv, results/accuracy.png
+(or <name>_moves.csv, <name>.csv, <name>.png with --name).
 """
 
 from __future__ import annotations
@@ -95,12 +97,14 @@ def summarize(rows: list[dict], agents: list[str]) -> list[dict]:
 
 def short(spec: str) -> str:
     if spec.startswith("mcts"):
-        return f"MCTS {int(spec.split('=')[1]):,}"
+        sims = int(spec.split("simulations=")[1].split(",")[0])
+        return f"MCTS {sims:,}" + (" greedy" if "greedy" in spec else "")
     depth = spec.split("depth=")[1].split(",")[0]
-    return f"AB d{depth} {'center' if 'center' in spec else 'window'}"
+    evaluation = spec.split("evaluation=")[1].split(",")[0] if "evaluation=" in spec else "window"
+    return f"AB d{depth} {evaluation}"
 
 
-def plot(summary: list[dict]):
+def plot(summary: list[dict], out: str = "accuracy"):
     style()
     fig, ax = plt.subplots(figsize=(9, 4))
     x = np.arange(len(summary))
@@ -114,7 +118,7 @@ def plot(summary: list[dict]):
     ax.set_ylabel("share of winning positions kept winning")
     ax.set_title("Move accuracy on solver-labeled positions", loc="left")
     ax.legend(loc="lower right", fontsize=8, ncols=2)
-    return save(fig, "accuracy.png")
+    return save(fig, f"{out}.png")
 
 
 def main(argv=None) -> int:
@@ -122,6 +126,7 @@ def main(argv=None) -> int:
     p.add_argument("--download", action="store_true", help="download the dataset and exit")
     p.add_argument("--limit", type=int, help="use a random sample of this many winning positions")
     p.add_argument("--agents", nargs="+", default=AGENTS)
+    p.add_argument("--name", default="accuracy", help="base name of the output files")
     p.add_argument("--workers", type=int, default=default_workers())
     a = p.parse_args(argv)
     if a.download:
@@ -138,9 +143,9 @@ def main(argv=None) -> int:
         rows = [r for rs in pool.map(evaluate_chunk, jobs) for r in rs]
 
     summary = summarize(rows, a.agents)
-    write_csv(RESULTS_DIR / "accuracy_moves.csv", rows)
-    write_csv(RESULTS_DIR / "accuracy.csv", summary)
-    fig = plot(summary)
+    write_csv(RESULTS_DIR / f"{a.name}_moves.csv", rows)
+    write_csv(RESULTS_DIR / f"{a.name}.csv", summary)
+    fig = plot(summary, a.name)
     print(f"{len(positions)} winning positions")
     print_table(summary, ["agent", "accuracy", "random_baseline"] + [n for n, _, _ in PHASES])
     print(f"Figure: {fig}")
