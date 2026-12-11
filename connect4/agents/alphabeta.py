@@ -7,40 +7,63 @@ Same answer as minimax, fewer nodes.
 
 Center-first ordering ([3, 2, 4, 1, 5, 0, 6]) finds good moves early, so
 more branches get pruned. The Pruning experiment compares ordered=True and
-ordered=False.
+ordered=False. Everything else (move order, win scoring, evaluation) is
+inherited from MinimaxAgent so the two differ only in the pruning.
 """
 
 from __future__ import annotations
 
-import math  # noqa: F401
+import math
 
-from ..evaluation import EVALUATIONS
-from ..game import CENTER_ORDER, make_move, other, valid_moves, winner  # noqa: F401
-from .base import Agent
-from .minimax import WIN_SCORE  # noqa: F401
+from ..bitboard import Position
+from .minimax import MinimaxAgent
 
 
-class AlphaBetaAgent(Agent):
+class AlphaBetaAgent(MinimaxAgent):
     name = "alphabeta"
 
     def __init__(self, depth: int = 6, evaluation: str = "window", ordered: bool = True) -> None:
-        super().__init__()
-        self.depth = depth
-        self.evaluate = EVALUATIONS[evaluation]
-        self.ordered = ordered
-        self.last_value = None
-        self.name = f"alphabeta(d={depth},{evaluation})"
-
-    def move_order(self, board) -> list[int]:
-        moves = valid_moves(board)
-        return [c for c in CENTER_ORDER if c in moves] if self.ordered else moves
+        super().__init__(depth, evaluation, ordered)
 
     def get_move(self, board, player) -> int:
-        # TODO: like MinimaxAgent.get_move, but call self.alphabeta with
-        # alpha=-inf, beta=+inf and update alpha at the root.
-        raise NotImplementedError("AlphaBetaAgent.get_move is not written yet")
+        pos = Position.from_board(board)
+        self.nodes += 1
+        alpha, beta = -math.inf, math.inf
+        best_col, best_val = None, -math.inf
+        for col in self.move_order(pos):
+            pos.play(col)
+            value = self.alphabeta(pos, self.depth - 1, alpha, beta, False, player, 1)
+            pos.undo(col)
+            if value > best_val:
+                best_col, best_val = col, value
+            alpha = max(alpha, best_val)
+        self.last_value = best_val
+        return best_col
 
-    def alphabeta(self, board, depth: int, alpha: float, beta: float,
-                  maximizing: bool, player: int, ply: int) -> float:
-        """Remember `self.nodes += 1` for the node counts."""
-        raise NotImplementedError
+    def alphabeta(self, pos: Position, depth: int, alpha: float, beta: float,
+                  maximizing: bool, root: int, ply: int) -> float:
+        self.nodes += 1
+        done = self.terminal_value(pos, root, ply)
+        if done is not None:
+            return done
+        if depth == 0:
+            return self.evaluate(pos, root)
+        if maximizing:
+            best = -math.inf
+            for col in self.move_order(pos):
+                pos.play(col)
+                best = max(best, self.alphabeta(pos, depth - 1, alpha, beta, False, root, ply + 1))
+                pos.undo(col)
+                alpha = max(alpha, best)
+                if alpha >= beta:
+                    break                      # MIN will never allow this line
+            return best
+        best = math.inf
+        for col in self.move_order(pos):
+            pos.play(col)
+            best = min(best, self.alphabeta(pos, depth - 1, alpha, beta, True, root, ply + 1))
+            pos.undo(col)
+            beta = min(beta, best)
+            if alpha >= beta:
+                break                          # MAX already has something better
+        return best

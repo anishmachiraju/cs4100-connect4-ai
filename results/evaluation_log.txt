@@ -1,0 +1,14 @@
+depth  pair              games  a_wins  draws  a_losses  a_score  ci_low  ci_high
+2      window vs center  100    63      11     26        0.685    0.5945  0.7755 
+2      tuned vs center   100    66      10     24        0.71     0.6256  0.7944 
+2      tuned vs window   100    47      4      49        0.49     0.3972  0.5828 
+4      window vs center  100    61      8      31        0.65     0.5648  0.7352 
+4      tuned vs center   100    67      15     18        0.745    0.6729  0.8171 
+4      tuned vs window   100    43      7      50        0.465    0.3798  0.5502 
+6      window vs center  100    63      11     26        0.685    0.6048  0.7652 
+6      tuned vs center   100    61      11     28        0.665    0.5769  0.7531 
+6      tuned vs window   100    46      6      48        0.49     0.3982  0.5818 
+8      window vs center  100    61      13     26        0.675    0.5896  0.7604 
+8      tuned vs center   100    65      15     20        0.725    0.6575  0.7925 
+8      tuned vs window   100    53      11     36        0.585    0.5038  0.6662 
+Figure: /Users/anish/study/Year 4/Fall 26/P. AI /Project/cs4100-connect4-ai/results/evaluation.png

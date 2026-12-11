@@ -1,0 +1,7 @@
+agent,positions,accuracy,random_baseline,opening (plies 2-12),middlegame (13-24),endgame (25-36)
+"alphabeta:depth=2,evaluation=tuned",5837,0.8919,0.3679,0.7684,0.9229,0.9635
+"alphabeta:depth=4,evaluation=tuned",5837,0.9181,0.3679,0.8017,0.9515,0.981
+"alphabeta:depth=6,evaluation=tuned",5837,0.9241,0.3679,0.8052,0.9592,0.9872
+alphabeta:depth=8,5837,0.9183,0.3679,0.7975,0.9497,0.9872
+mcts:simulations=10000,5837,0.934,0.3679,0.8308,0.9597,0.9944
+"mcts:simulations=1000,rollout=greedy",5837,0.9364,0.3679,0.8314,0.9655,0.9944

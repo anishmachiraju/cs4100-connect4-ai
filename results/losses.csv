@@ -1,0 +1,863 @@
+group,loser,winner,opening,a_is_p1,category,kind,ply,plies_left,moves
+round-robin,alphabeta:depth=4,alphabeta:depth=6,0,1,double threat,horizon,16,2,636366333212245431
+round-robin,alphabeta:depth=6,alphabeta:depth=4,0,0,no safe move,horizon,30,2,63632332223366220055565556000044
+round-robin,alphabeta:depth=4,alphabeta:depth=6,1,1,no safe move,horizon,34,2,024333422333022162616666555555111144
+round-robin,alphabeta:depth=4,alphabeta:depth=6,1,0,no safe move,horizon,31,2,024333344344346110600111100666622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,2,1,stacked threat,horizon,18,2,36623323323225251444
+round-robin,alphabeta:depth=6,alphabeta:depth=4,2,0,stacked threat,horizon,34,2,366233232332626626000044545444001111
+round-robin,alphabeta:depth=4,alphabeta:depth=6,3,1,no safe move,horizon,34,2,324133422332263556552551000000666644
+round-robin,alphabeta:depth=6,alphabeta:depth=4,4,1,no safe move,horizon,37,2,412135333115355311550000006666444446622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,4,0,double threat,horizon,19,2,412135333113544622232
+round-robin,alphabeta:depth=4,alphabeta:depth=6,5,1,stacked threat,horizon,38,2,6046353341131331011444455566556600002222
+round-robin,alphabeta:depth=4,alphabeta:depth=6,5,0,double threat,horizon,13,2,604635334321231
+round-robin,alphabeta:depth=4,alphabeta:depth=6,6,1,no safe move,horizon,34,2,245633341022332236552665655610000044
+round-robin,alphabeta:depth=6,alphabeta:depth=4,6,0,no safe move,horizon,34,2,245633334454344301001000266666222211
+round-robin,alphabeta:depth=4,alphabeta:depth=6,7,0,stacked threat,horizon,21,2,41203533322323225551444
+round-robin,alphabeta:depth=4,alphabeta:depth=6,8,1,stacked threat,horizon,38,2,5065343303344443400010666661111155552222
+round-robin,alphabeta:depth=6,alphabeta:depth=4,8,0,stacked threat,horizon,34,2,506534333553253050022202201666664444
+round-robin,alphabeta:depth=4,alphabeta:depth=6,9,1,no safe move,horizon,34,2,234033333222422444401555666666000011
+round-robin,alphabeta:depth=4,alphabeta:depth=6,9,0,double threat,horizon,23,2,2340333223232210155544445
+round-robin,alphabeta:depth=6,alphabeta:depth=4,10,1,double threat,horizon,23,2,2324342233434132244560110
+round-robin,alphabeta:depth=4,alphabeta:depth=6,10,0,stacked threat,horizon,15,2,23243433224453535
+round-robin,alphabeta:depth=4,alphabeta:depth=6,11,1,stacked threat,horizon,30,2,51433322322355532205500066006644
+round-robin,alphabeta:depth=4,alphabeta:depth=6,11,0,stacked threat,horizon,31,2,514333344204223520234425101000111
+round-robin,alphabeta:depth=4,alphabeta:depth=6,12,1,no safe move,horizon,30,2,36423343224423342624000055550011
+round-robin,alphabeta:depth=4,alphabeta:depth=6,12,0,double threat,horizon,31,2,364233342322543662255565500011144
+round-robin,alphabeta:depth=4,alphabeta:depth=6,13,1,stacked threat,horizon,32,2,0640323343242332242600004466661111
+round-robin,alphabeta:depth=4,alphabeta:depth=6,13,0,no safe move,horizon,37,2,064032333434405344060660155511111556622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,14,1,double threat,horizon,30,2,05633332443443446066002166001221
+round-robin,alphabeta:depth=4,alphabeta:depth=6,14,0,stacked threat,horizon,15,2,05633331150553232
+round-robin,alphabeta:depth=6,alphabeta:depth=4,15,1,no safe move,horizon,37,2,566533325325332252666254610101111000044
+round-robin,alphabeta:depth=4,alphabeta:depth=6,15,0,stacked threat,horizon,23,2,5665333352223526235544424
+round-robin,alphabeta:depth=4,alphabeta:depth=6,16,1,stacked threat,horizon,26,2,5043332434434300040055561622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,16,0,stacked threat,horizon,21,2,50433331222323225551444
+round-robin,alphabeta:depth=4,alphabeta:depth=6,17,0,no safe move,horizon,31,2,662133352322352355525666600000044
+round-robin,alphabeta:depth=6,alphabeta:depth=4,18,1,stacked threat,horizon,31,2,525633353533522626625000020061144
+round-robin,alphabeta:depth=4,alphabeta:depth=6,18,0,stacked threat,horizon,27,2,52563333322255362020005661144
+round-robin,alphabeta:depth=4,alphabeta:depth=6,19,1,stacked threat,horizon,34,2,014135334354133454416655511000006622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,19,0,stacked threat,horizon,21,2,01413533341311344424222
+round-robin,alphabeta:depth=6,alphabeta:depth=4,20,1,stacked threat,horizon,39,2,16163233231133166166555500005500444222244
+round-robin,alphabeta:depth=4,alphabeta:depth=6,20,0,stacked threat,horizon,29,2,1616323223303226635240600604141
+round-robin,alphabeta:depth=4,alphabeta:depth=6,21,1,stacked threat,horizon,24,2,43003343343444116110100222
+round-robin,alphabeta:depth=4,alphabeta:depth=6,21,0,no safe move,horizon,37,2,430033344343446000606655556621111115522
+round-robin,alphabeta:depth=4,alphabeta:depth=6,22,1,no safe move,horizon,30,2,24303323442243324042666611116611
+round-robin,alphabeta:depth=4,alphabeta:depth=6,22,0,stacked threat,horizon,31,2,243033324322441423204000066655615
+round-robin,alphabeta:depth=6,alphabeta:depth=4,23,1,stacked threat,horizon,29,2,2425344233233000235200066444511
+round-robin,alphabeta:depth=4,alphabeta:depth=6,23,0,double threat,horizon,11,2,2425323345131
+round-robin,alphabeta:depth=6,alphabeta:depth=4,24,1,double threat,horizon,33,2,04263132332233226661661100011005445
+round-robin,alphabeta:depth=4,alphabeta:depth=6,24,0,no safe move,horizon,37,2,042631323333226262166600000111144444555
+round-robin,alphabeta:depth=4,alphabeta:depth=6,25,1,double threat,horizon,22,2,416443333403143140122220
+round-robin,alphabeta:depth=6,alphabeta:depth=4,25,0,no safe move,horizon,36,2,41644333340334110040111006665555556622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,26,1,no safe move,horizon,34,2,442333433442130451111100060056555522
+round-robin,alphabeta:depth=4,alphabeta:depth=6,27,1,no safe move,horizon,30,2,04632333443434450500606602216622
+round-robin,alphabeta:depth=6,alphabeta:depth=4,27,0,no safe move,horizon,32,2,0463233432244233426245555055000011
+round-robin,alphabeta:depth=4,alphabeta:depth=6,28,1,stacked threat,horizon,26,2,2412303333224342621101011044
+round-robin,alphabeta:depth=4,alphabeta:depth=6,28,0,stacked threat,horizon,29,2,2412303332233225555550010006644
+round-robin,alphabeta:depth=4,alphabeta:depth=6,29,1,double threat,horizon,34,2,116134333311324461665544455565022220
+round-robin,alphabeta:depth=4,alphabeta:depth=6,29,0,stacked threat,horizon,17,2,1161311233335453224
+round-robin,alphabeta:depth=4,alphabeta:depth=6,30,1,double threat,horizon,26,2,0452334334433040450006121221
+round-robin,alphabeta:depth=6,alphabeta:depth=4,30,0,no safe move,horizon,32,2,0452334334433404110011101055555622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,31,1,stacked threat,horizon,32,2,3005335332222053220555006666446444
+round-robin,alphabeta:depth=4,alphabeta:depth=6,31,0,double threat,horizon,15,2,30053333534521224
+round-robin,alphabeta:depth=4,alphabeta:depth=6,32,1,no safe move,horizon,34,2,611033343344443111421020050065666622
+round-robin,alphabeta:depth=6,alphabeta:depth=4,32,0,stacked threat,horizon,26,2,6110333433444431411062661222
+round-robin,alphabeta:depth=4,alphabeta:depth=6,33,1,stacked threat,horizon,34,2,605634333355502222236006020556164444
+round-robin,alphabeta:depth=4,alphabeta:depth=6,33,0,no safe move,horizon,39,2,60563453333554534504440000626661221111122
+round-robin,alphabeta:depth=6,alphabeta:depth=4,34,1,stacked threat,horizon,33,2,45363521224144122410246330336611055
+round-robin,alphabeta:depth=4,alphabeta:depth=6,34,0,double threat,horizon,11,2,4536334321231
+round-robin,alphabeta:depth=4,alphabeta:depth=6,35,1,stacked threat,horizon,26,2,5424332233101332054400002245
+round-robin,alphabeta:depth=6,alphabeta:depth=4,35,0,no safe move,horizon,36,2,54243332544232233442655550006000666611
+round-robin,alphabeta:depth=4,alphabeta:depth=6,36,1,stacked threat,horizon,22,2,616133133434444166553222
+round-robin,alphabeta:depth=4,alphabeta:depth=6,36,0,no safe move,horizon,33,2,61613313343466114443410055600050622
+round-robin,alphabeta:depth=6,alphabeta:depth=4,37,1,no safe move,horizon,33,2,54633323322322525564050500100666644
+round-robin,alphabeta:depth=4,alphabeta:depth=6,37,0,no safe move,horizon,37,2,546333312256212322355665115000000116644
+round-robin,alphabeta:depth=6,alphabeta:depth=4,38,1,stacked threat,horizon,35,2,4233352325553232215500000011111666644
+round-robin,alphabeta:depth=6,alphabeta:depth=4,38,0,no safe move,horizon,34,2,423333222434411211364426006666000011
+round-robin,alphabeta:depth=4,alphabeta:depth=6,39,1,stacked threat,horizon,14,2,5556322333363424
+round-robin,alphabeta:depth=6,alphabeta:depth=4,39,0,no safe move,horizon,30,2,55563333522223325526606000006644
+round-robin,alphabeta:depth=6,alphabeta:depth=4,40,1,no safe move,horizon,37,2,202433223333224144440566000066555556611
+round-robin,alphabeta:depth=6,alphabeta:depth=4,40,0,no safe move,horizon,36,2,20243322333236266166060011100444441155
+round-robin,alphabeta:depth=4,alphabeta:depth=6,41,1,no safe move,horizon,36,2,03453344543535544300666111100011566622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,41,0,stacked threat,horizon,19,2,034534334343142222121
+round-robin,alphabeta:depth=6,alphabeta:depth=4,42,1,double threat,horizon,5,2,2611334
+round-robin,alphabeta:depth=4,alphabeta:depth=6,42,0,double threat,horizon,5,2,2611334
+round-robin,alphabeta:depth=6,alphabeta:depth=4,43,1,no safe move,horizon,31,2,052031332353325255522006600666644
+round-robin,alphabeta:depth=4,alphabeta:depth=6,43,0,no safe move,horizon,33,2,05203133331110514446443410006666622
+round-robin,alphabeta:depth=6,alphabeta:depth=4,44,1,stacked threat,horizon,27,2,51263433244332124344262661511
+round-robin,alphabeta:depth=6,alphabeta:depth=4,44,0,no safe move,horizon,38,2,5126343324434334224226566066101111555500
+round-robin,alphabeta:depth=6,alphabeta:depth=4,45,1,no safe move,horizon,31,2,123633223233226666000555550560044
+round-robin,alphabeta:depth=6,alphabeta:depth=4,45,0,no safe move,horizon,36,2,12363322322336256655555661111100000044
+round-robin,alphabeta:depth=4,alphabeta:depth=6,46,1,no safe move,horizon,34,2,006133313113544443122441006566006622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,46,0,stacked threat,horizon,21,2,00613334314113422155532
+round-robin,alphabeta:depth=4,alphabeta:depth=6,47,1,stacked threat,horizon,22,2,651033333315115512522424
+round-robin,alphabeta:depth=4,alphabeta:depth=6,47,0,no safe move,horizon,31,2,651033343351151535511600000666622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,48,1,stacked threat,horizon,26,2,6454344335631066133446111522
+round-robin,alphabeta:depth=4,alphabeta:depth=6,48,0,no safe move,horizon,33,2,64544333354213441300611001100666622
+round-robin,alphabeta:depth=4,alphabeta:depth=6,49,0,no safe move,horizon,31,2,450033314344314311141000066666622
+round-robin,mcts:simulations=1000,alphabeta:depth=4,0,1,stacked threat,horizon,19,2,636366321542422144305
+round-robin,mcts:simulations=1000,alphabeta:depth=4,0,0,stacked threat,horizon,20,2,6363663311444453140222
+round-robin,mcts:simulations=1000,alphabeta:depth=4,1,1,double threat,horizon,19,2,024334422334112236101
+round-robin,mcts:simulations=1000,alphabeta:depth=4,1,0,no safe move,horizon,32,2,0243334223321442234666046610060011
+round-robin,alphabeta:depth=4,mcts:simulations=1000,2,1,stacked threat,horizon,24,2,36623323323220256650500141
+round-robin,alphabeta:depth=4,mcts:simulations=1000,2,0,no safe move,horizon,31,2,366233233202022300665565556540044
+round-robin,mcts:simulations=1000,alphabeta:depth=4,3,1,stacked threat,horizon,15,2,32413233262442111
+round-robin,mcts:simulations=1000,alphabeta:depth=4,3,0,no safe move,horizon,34,2,324165332443133400116166446651000022
+round-robin,alphabeta:depth=4,mcts:simulations=1000,4,1,stacked threat,horizon,30,2,41213533344426141223253655266546
+round-robin,mcts:simulations=1000,alphabeta:depth=4,4,0,no safe move,horizon,34,2,412135334352662332115525251100666600
+round-robin,mcts:simulations=1000,alphabeta:depth=4,5,1,no safe move,horizon,33,2,60463533443441361666101134055010055
+round-robin,mcts:simulations=1000,alphabeta:depth=4,5,0,moved under,mistake,36,2,60463512334244355366231422655245000011
+round-robin,alphabeta:depth=4,mcts:simulations=1000,6,1,double threat,horizon,16,2,245634244132335130
+round-robin,alphabeta:depth=4,mcts:simulations=1000,6,0,double threat,horizon,33,2,24564323335553636515660600000111224
+round-robin,mcts:simulations=1000,alphabeta:depth=4,7,0,no safe move,horizon,36,2,41203513434423312211300224146506666600
+round-robin,mcts:simulations=1000,alphabeta:depth=4,8,1,stacked threat,horizon,35,2,5065343305533232222425510000166664444
+round-robin,alphabeta:depth=4,mcts:simulations=1000,8,0,no safe move,horizon,33,2,50653443340364426603002346016555522
+round-robin,mcts:simulations=1000,alphabeta:depth=4,9,0,no safe move,horizon,32,2,2340434433033405004066661111166155
+round-robin,mcts:simulations=1000,alphabeta:depth=4,10,1,double threat,horizon,17,2,2324365442343356565
+round-robin,alphabeta:depth=4,mcts:simulations=1000,10,0,stacked threat,horizon,17,2,2324225333535553424
+round-robin,mcts:simulations=1000,alphabeta:depth=4,11,1,double threat,horizon,27,2,51433021334115443040061406556
+round-robin,mcts:simulations=1000,alphabeta:depth=4,11,0,moved under,mistake,28,2,514323342253552104311204430011
+round-robin,mcts:simulations=1000,alphabeta:depth=4,12,1,no safe move,horizon,35,2,3642343344366430400000666555511111155
+round-robin,mcts:simulations=1000,alphabeta:depth=4,12,0,stacked threat,horizon,24,2,36423343442255633262255405
+round-robin,alphabeta:depth=4,mcts:simulations=1000,13,1,stacked threat,horizon,20,2,0640323342233446466535
+round-robin,mcts:simulations=1000,alphabeta:depth=4,13,0,stacked threat,horizon,34,2,064032234422334103326424006066655555
+round-robin,alphabeta:depth=4,mcts:simulations=1000,14,1,no safe move,horizon,32,2,0563342233255636566535222106000044
+round-robin,mcts:simulations=1000,alphabeta:depth=4,14,0,moved under,mistake,34,2,056333225363322266050005526151161144
+round-robin,alphabeta:depth=4,mcts:simulations=1000,15,1,stacked threat,horizon,32,2,5665322253332036203006266555004444
+round-robin,mcts:simulations=1000,alphabeta:depth=4,15,0,double threat,horizon,22,2,566533241022331252236101
+round-robin,mcts:simulations=1000,alphabeta:depth=4,16,1,no safe move,horizon,37,2,504331213341154430400014360155556666622
+round-robin,alphabeta:depth=4,mcts:simulations=1000,16,0,stacked threat,horizon,35,2,5043133315114464244363666551216550022
+round-robin,alphabeta:depth=4,mcts:simulations=1000,17,1,stacked threat,horizon,22,2,662134332114435203344221
+round-robin,mcts:simulations=1000,alphabeta:depth=4,17,0,no safe move,horizon,32,2,6621533223331022554665116553126144
+round-robin,mcts:simulations=1000,alphabeta:depth=4,18,1,moved under,mistake,35,2,5256333235223325505002000461116661644
+round-robin,alphabeta:depth=4,mcts:simulations=1000,18,0,stacked threat,horizon,35,4,525655213322116101120065660205603343344
+round-robin,mcts:simulations=1000,alphabeta:depth=4,19,0,double threat,horizon,20,2,0141133313113424220225
+round-robin,mcts:simulations=1000,alphabeta:depth=4,20,1,no safe move,horizon,33,2,16163662322330202230003465555556011
+round-robin,alphabeta:depth=4,mcts:simulations=1000,20,0,stacked threat,horizon,37,2,161611366233233361006155555544422200244
+round-robin,alphabeta:depth=4,mcts:simulations=1000,21,1,no safe move,horizon,30,2,43003343343440400101161661166622
+round-robin,alphabeta:depth=4,mcts:simulations=1000,21,0,no safe move,horizon,33,2,43004344333350046406660661111112222
+round-robin,alphabeta:depth=4,mcts:simulations=1000,22,1,no safe move,horizon,36,2,24303324422303344220460665666005555511
+round-robin,mcts:simulations=1000,alphabeta:depth=4,22,0,stacked threat,horizon,30,2,24303323224423344062006466001111
+round-robin,mcts:simulations=1000,alphabeta:depth=4,23,1,stacked threat,horizon,23,2,2425332235533610652111000
+round-robin,mcts:simulations=1000,alphabeta:depth=4,23,0,stacked threat,horizon,16,2,242532013154331444
+round-robin,alphabeta:depth=4,mcts:simulations=1000,24,1,double threat,horizon,20,2,0426313324403141102235
+round-robin,mcts:simulations=1000,alphabeta:depth=4,24,0,no safe move,horizon,34,2,042631323344226304001110232101666655
+round-robin,mcts:simulations=1000,alphabeta:depth=4,25,1,moved under,mistake,21,2,41644330223233204120011
+round-robin,mcts:simulations=1000,alphabeta:depth=4,25,0,no safe move,horizon,32,2,4164353334431114412315555500000022
+round-robin,mcts:simulations=1000,alphabeta:depth=4,26,1,stacked threat,horizon,23,2,4423334332442250304666565
+round-robin,alphabeta:depth=4,mcts:simulations=1000,26,0,no safe move,horizon,37,2,442323332244330200205404101111166666655
+round-robin,alphabeta:depth=4,mcts:simulations=1000,27,1,no safe move,horizon,30,2,04632332243443234266602004006611
+round-robin,alphabeta:depth=4,mcts:simulations=1000,27,0,stacked threat,horizon,27,2,04632334224436332262000614141
+round-robin,alphabeta:depth=4,mcts:simulations=1000,28,1,no safe move,horizon,32,2,2412303332234442302005404066666611
+round-robin,alphabeta:depth=4,mcts:simulations=1000,28,0,stacked threat,horizon,25,2,241230333223236266446114545
+round-robin,alphabeta:depth=4,mcts:simulations=1000,29,1,double threat,horizon,20,2,1161311232543304344232
+round-robin,mcts:simulations=1000,alphabeta:depth=4,29,0,stacked threat,horizon,34,2,116131124544222565526614425450000033
+round-robin,alphabeta:depth=4,mcts:simulations=1000,30,1,stacked threat,horizon,28,2,045233433445455034535600001122
+round-robin,mcts:simulations=1000,alphabeta:depth=4,30,0,moved under,mistake,26,2,0452332233244403004355141511
+round-robin,mcts:simulations=1000,alphabeta:depth=4,31,1,stacked threat,horizon,33,2,30053353322220552630200656656644444
+round-robin,mcts:simulations=1000,alphabeta:depth=4,31,0,double threat,horizon,18,2,30053353352214521224
+round-robin,mcts:simulations=1000,alphabeta:depth=4,32,1,double threat,horizon,19,2,611034333444304002221
+round-robin,mcts:simulations=1000,alphabeta:depth=4,32,0,double threat,horizon,20,2,6110335443545523342221
+round-robin,alphabeta:depth=4,mcts:simulations=1000,33,1,stacked threat,horizon,36,2,60563433352222355626635111502000061144
+round-robin,alphabeta:depth=4,mcts:simulations=1000,33,0,stacked threat,horizon,37,2,605634336344345445631550000011116615222
+round-robin,mcts:simulations=1000,alphabeta:depth=4,34,1,stacked threat,horizon,19,2,453636213326642244111
+round-robin,alphabeta:depth=4,mcts:simulations=1000,34,0,no safe move,horizon,33,2,45362143442322311233120441016666655
+round-robin,alphabeta:depth=4,mcts:simulations=1000,35,1,no safe move,horizon,32,2,5424344033303004314022266220666611
+round-robin,alphabeta:depth=4,mcts:simulations=1000,35,0,no safe move,horizon,33,2,54244333434433025255255000220011111
+round-robin,mcts:simulations=1000,alphabeta:depth=4,36,1,no safe move,horizon,37,2,616131133536331665555224222520601000044
+round-robin,mcts:simulations=1000,alphabeta:depth=4,36,0,stacked threat,horizon,26,2,6161335466133445414453536222
+round-robin,alphabeta:depth=4,mcts:simulations=1000,37,1,no safe move,horizon,32,2,5463321433443114304110100666006622
+round-robin,alphabeta:depth=4,mcts:simulations=1000,37,0,no safe move,horizon,33,4,5463335122365521131123220105566664044
+round-robin,alphabeta:depth=4,mcts:simulations=1000,38,1,no safe move,horizon,30,2,42333224463330222644466660000011
+round-robin,mcts:simulations=1000,alphabeta:depth=4,38,0,stacked threat,horizon,14,2,4233236532446555
+round-robin,mcts:simulations=1000,alphabeta:depth=4,39,1,no safe move,horizon,31,2,555633322620223663555311111626100
+round-robin,alphabeta:depth=4,mcts:simulations=1000,39,0,no safe move,horizon,33,2,55563324441003354343040060111115522
+round-robin,mcts:simulations=1000,alphabeta:depth=4,40,1,stacked threat,horizon,23,2,2024323242233434304006111
+round-robin,alphabeta:depth=4,mcts:simulations=1000,40,0,no safe move,horizon,31,2,202442334423326364662300004106611
+round-robin,alphabeta:depth=4,mcts:simulations=1000,41,1,no safe move,horizon,36,2,03453344543445313011100555001166666622
+round-robin,mcts:simulations=1000,alphabeta:depth=4,41,0,no safe move,horizon,32,2,0345344343443355050055101111616022
+round-robin,mcts:simulations=1000,alphabeta:depth=4,42,1,double threat,horizon,5,2,2611340
+round-robin,alphabeta:depth=4,mcts:simulations=1000,42,0,double threat,horizon,5,2,2611334
+round-robin,mcts:simulations=1000,alphabeta:depth=4,43,1,no safe move,horizon,31,2,052031332252322006335560065665611
+round-robin,mcts:simulations=1000,alphabeta:depth=4,43,0,stacked threat,horizon,32,2,0520312322330360525565666352404444
+round-robin,alphabeta:depth=4,mcts:simulations=1000,44,1,stacked threat,horizon,18,2,51263433244331223121
+round-robin,mcts:simulations=1000,alphabeta:depth=4,44,0,no safe move,horizon,40,2,512634232243311423434241011555060066665500
+round-robin,mcts:simulations=1000,alphabeta:depth=4,45,1,moved under,mistake,25,2,123632332236266431211445455
+round-robin,mcts:simulations=1000,alphabeta:depth=4,45,0,no safe move,horizon,34,2,123633112252233355115255616600060644
+round-robin,alphabeta:depth=4,mcts:simulations=1000,46,1,no safe move,horizon,34,2,006133313113544440022513144006666622
+round-robin,mcts:simulations=1000,alphabeta:depth=4,46,0,no safe move,horizon,32,2,0061433343446334661161141600550022
+round-robin,mcts:simulations=1000,alphabeta:depth=4,47,1,no safe move,horizon,35,2,6510323233255232342655665661001100044
+round-robin,mcts:simulations=1000,alphabeta:depth=4,47,0,double threat,horizon,34,2,651033244334036466431101001461555522
+round-robin,alphabeta:depth=4,mcts:simulations=1000,48,1,no safe move,horizon,36,2,64543443356556363354104010011115006622
+round-robin,alphabeta:depth=4,mcts:simulations=1000,48,0,no safe move,horizon,37,2,645443552324223353631454500000022666611
+round-robin,alphabeta:depth=4,mcts:simulations=1000,49,1,double threat,horizon,34,2,450033314431334110100145046666665225
+round-robin,mcts:simulations=1000,alphabeta:depth=4,49,0,stacked threat,horizon,34,2,450043443353331004140011116666226222
+round-robin,alphabeta:depth=6,mcts:simulations=1000,0,1,no safe move,horizon,30,2,63632236223033202665556555000044
+round-robin,mcts:simulations=1000,alphabeta:depth=6,0,0,double threat,horizon,18,2,63636633114444522240
+round-robin,mcts:simulations=1000,alphabeta:depth=6,1,1,stacked threat,horizon,15,2,02433433422010111
+round-robin,mcts:simulations=1000,alphabeta:depth=6,1,0,stacked threat,horizon,22,2,024333422333021244006161
+round-robin,mcts:simulations=1000,alphabeta:depth=6,2,1,stacked threat,horizon,27,2,36623323223553552665200000111
+round-robin,mcts:simulations=1000,alphabeta:depth=6,2,0,stacked threat,horizon,26,2,3662332332020300522555046454
+round-robin,mcts:simulations=1000,alphabeta:depth=6,3,1,stacked threat,horizon,15,2,32413233262442111
+round-robin,alphabeta:depth=6,mcts:simulations=1000,3,0,no safe move,horizon,37,2,324165323323565225131102516615660000044
+round-robin,mcts:simulations=1000,alphabeta:depth=6,4,1,moved under,mistake,31,2,412135333444261412232536555664000
+round-robin,mcts:simulations=1000,alphabeta:depth=6,4,0,no safe move,horizon,34,2,412135334223533211216655255166600644
+round-robin,mcts:simulations=1000,alphabeta:depth=6,5,1,double threat,horizon,13,2,604635334421251
+round-robin,mcts:simulations=1000,alphabeta:depth=6,5,0,no safe move,horizon,40,2,604635123342443553662465534022021511110600
+round-robin,mcts:simulations=1000,alphabeta:depth=6,6,1,stacked threat,horizon,27,2,24563434413351553652411206622
+round-robin,mcts:simulations=1000,alphabeta:depth=6,6,0,double threat,horizon,24,2,24564244261203551153653331
+round-robin,alphabeta:depth=6,mcts:simulations=1000,7,0,no safe move,horizon,39,2,41203513434423312213142241056066655556600
+round-robin,alphabeta:depth=6,mcts:simulations=1000,8,1,no safe move,horizon,32,2,5065343335503000322220252665166644
+round-robin,alphabeta:depth=6,mcts:simulations=1000,8,0,stacked threat,horizon,31,2,506534445353553440022231030046622
+round-robin,mcts:simulations=1000,alphabeta:depth=6,9,1,double threat,horizon,29,2,2340323233244420324001614655565
+round-robin,mcts:simulations=1000,alphabeta:depth=6,9,0,moved under,mistake,32,2,2340434433054303006406666612111155
+round-robin,mcts:simulations=1000,alphabeta:depth=6,10,1,double threat,horizon,17,2,2324365434413322140
+round-robin,alphabeta:depth=6,mcts:simulations=1000,10,0,stacked threat,horizon,35,2,2324225333554313225665656660000001144
+round-robin,mcts:simulations=1000,alphabeta:depth=6,11,1,double threat,horizon,27,2,51433021334115443040061406556
+round-robin,mcts:simulations=1000,alphabeta:depth=6,11,0,double threat,horizon,16,2,514323332242442104
+round-robin,mcts:simulations=1000,alphabeta:depth=6,12,1,no safe move,horizon,35,2,3642343344366430400000666511555111122
+round-robin,mcts:simulations=1000,alphabeta:depth=6,12,0,no safe move,horizon,32,2,3642334344233264666255022406000011
+round-robin,alphabeta:depth=6,mcts:simulations=1000,13,1,no safe move,horizon,38,2,0640323334303004414661111542160665555522
+round-robin,mcts:simulations=1000,alphabeta:depth=6,13,0,stacked threat,horizon,26,2,0640322344223341033264255565
+round-robin,alphabeta:depth=6,mcts:simulations=1000,14,1,no safe move,horizon,32,2,0563342233255652323520610050066644
+round-robin,alphabeta:depth=6,mcts:simulations=1000,14,0,no safe move,horizon,31,2,056333233212236252556600055006644
+round-robin,alphabeta:depth=6,mcts:simulations=1000,15,1,no safe move,horizon,32,2,5665322233533522200435500004444411
+round-robin,alphabeta:depth=6,mcts:simulations=1000,15,0,no safe move,horizon,35,2,5665332410223312530225663500050116644
+round-robin,mcts:simulations=1000,alphabeta:depth=6,16,1,no safe move,horizon,37,2,504331213341154430400014360155556666622
+round-robin,mcts:simulations=1000,alphabeta:depth=6,16,0,no safe move,horizon,34,2,504313331511446423644123660061600022
+round-robin,alphabeta:depth=6,mcts:simulations=1000,17,1,no safe move,horizon,32,2,6621343321311226266330265511555544
+round-robin,mcts:simulations=1000,alphabeta:depth=6,17,0,stacked threat,horizon,36,2,66215332233111235255354165210066064444
+round-robin,mcts:simulations=1000,alphabeta:depth=6,18,1,no safe move,horizon,33,2,52563332353325255200002660064446644
+round-robin,alphabeta:depth=6,mcts:simulations=1000,18,0,no safe move,horizon,37,2,525655231333226363662511411261500000044
+round-robin,alphabeta:depth=6,mcts:simulations=1000,19,1,no safe move,horizon,32,2,0141311533343441364646616002060022
+round-robin,mcts:simulations=1000,alphabeta:depth=6,19,0,double threat,horizon,20,2,0141133313113424220225
+round-robin,alphabeta:depth=6,mcts:simulations=1000,20,1,stacked threat,horizon,38,2,1616366223112330223032655555561100004444
+round-robin,mcts:simulations=1000,alphabeta:depth=6,21,1,stacked threat,horizon,25,2,430033304004413111301666555
+round-robin,alphabeta:depth=6,mcts:simulations=1000,21,0,no safe move,horizon,37,2,430043443330035422226224606601111116655
+round-robin,mcts:simulations=1000,alphabeta:depth=6,22,1,missed block,mistake,19,2,243033344244322626565
+round-robin,mcts:simulations=1000,alphabeta:depth=6,22,0,stacked threat,horizon,30,2,24303323224334246206440066661111
+round-robin,mcts:simulations=1000,alphabeta:depth=6,23,1,stacked threat,horizon,15,2,24253322355310424
+round-robin,mcts:simulations=1000,alphabeta:depth=6,23,0,stacked threat,horizon,22,2,242534420152433344536101
+round-robin,mcts:simulations=1000,alphabeta:depth=6,24,1,double threat,horizon,13,2,042631332410223
+round-robin,alphabeta:depth=6,mcts:simulations=1000,24,0,no safe move,horizon,31,2,042631323344226302002063660464411
+round-robin,mcts:simulations=1000,alphabeta:depth=6,25,1,moved under,mistake,21,2,41644330223233204120011
+round-robin,alphabeta:depth=6,mcts:simulations=1000,25,0,stacked threat,horizon,27,2,41643533344313141105550664222
+round-robin,alphabeta:depth=6,mcts:simulations=1000,26,1,stacked threat,horizon,30,2,44233334443030400512006666661122
+round-robin,mcts:simulations=1000,alphabeta:depth=6,26,0,stacked threat,horizon,22,2,442322334253433224540111
+round-robin,alphabeta:depth=6,mcts:simulations=1000,27,1,no safe move,horizon,30,2,04632332342443224032666604060011
+round-robin,mcts:simulations=1000,alphabeta:depth=6,27,0,stacked threat,horizon,22,2,046323334442020025346111
+round-robin,mcts:simulations=1000,alphabeta:depth=6,28,1,stacked threat,horizon,31,2,241230333223322111101555500556644
+round-robin,alphabeta:depth=6,mcts:simulations=1000,28,0,no safe move,horizon,37,2,241230333352235522666555600066001111144
+round-robin,mcts:simulations=1000,alphabeta:depth=6,29,0,double threat,horizon,14,2,1161340243420221
+round-robin,alphabeta:depth=6,mcts:simulations=1000,30,1,stacked threat,horizon,28,2,045233433445455034305006501122
+round-robin,mcts:simulations=1000,alphabeta:depth=6,30,0,no safe move,horizon,32,2,0452332332553563000252256600616644
+round-robin,mcts:simulations=1000,alphabeta:depth=6,31,1,stacked threat,horizon,15,2,30053335522003111
+round-robin,mcts:simulations=1000,alphabeta:depth=6,31,0,no safe move,horizon,32,2,3005335332522255636166006601225011
+round-robin,alphabeta:depth=6,mcts:simulations=1000,32,1,stacked threat,horizon,22,2,611034333444403001553222
+round-robin,mcts:simulations=1000,alphabeta:depth=6,32,0,double threat,horizon,20,2,6110335443533455242221
+round-robin,mcts:simulations=1000,alphabeta:depth=6,33,0,moved under,mistake,38,2,6056343363433445655466111101412002222200
+round-robin,mcts:simulations=1000,alphabeta:depth=6,34,1,double threat,horizon,13,2,453636334454221
+round-robin,mcts:simulations=1000,alphabeta:depth=6,34,0,no safe move,horizon,40,2,453621434423223112331204410165655500666500
+round-robin,alphabeta:depth=6,mcts:simulations=1000,35,1,no safe move,horizon,32,2,5424344033303004314022266220666611
+round-robin,alphabeta:depth=6,mcts:simulations=1000,35,0,stacked threat,horizon,37,2,542443334344330251555111100001056662222
+round-robin,mcts:simulations=1000,alphabeta:depth=6,36,1,no safe move,horizon,33,2,61613113353633165660555010000224544
+round-robin,mcts:simulations=1000,alphabeta:depth=6,36,0,no safe move,horizon,34,2,616133546613344543441311556600000022
+round-robin,alphabeta:depth=6,mcts:simulations=1000,37,1,no safe move,horizon,38,2,5463321433221636112665552256315100000044
+round-robin,mcts:simulations=1000,alphabeta:depth=6,37,0,double threat,horizon,28,2,546333545543433461216661122214
+round-robin,mcts:simulations=1000,alphabeta:depth=6,38,1,stacked threat,horizon,23,2,4233324225343340202000565
+round-robin,mcts:simulations=1000,alphabeta:depth=6,38,0,stacked threat,horizon,14,2,4233236532446555
+round-robin,alphabeta:depth=6,mcts:simulations=1000,39,1,stacked threat,horizon,16,2,555633323533262424
+round-robin,alphabeta:depth=6,mcts:simulations=1000,39,0,no safe move,horizon,31,2,555632333322522355626660064000044
+round-robin,mcts:simulations=1000,alphabeta:depth=6,40,1,stacked threat,horizon,29,2,2024323233422030034440604655665
+round-robin,mcts:simulations=1000,alphabeta:depth=6,40,0,stacked threat,horizon,34,2,202442334344336322620400660011555555
+round-robin,mcts:simulations=1000,alphabeta:depth=6,41,1,stacked threat,horizon,33,2,03453344344550303001401551561616666
+round-robin,mcts:simulations=1000,alphabeta:depth=6,41,0,stacked threat,horizon,26,2,0345335443233414121101004222
+round-robin,mcts:simulations=1000,alphabeta:depth=6,42,1,double threat,horizon,5,2,2611340
+round-robin,alphabeta:depth=6,mcts:simulations=1000,42,0,double threat,horizon,5,2,2611334
+round-robin,mcts:simulations=1000,alphabeta:depth=6,43,1,moved under,mistake,35,2,0520313331123221225555143015660066044
+round-robin,mcts:simulations=1000,alphabeta:depth=6,43,0,stacked threat,horizon,30,2,05203122335223330055626100665111
+round-robin,alphabeta:depth=6,mcts:simulations=1000,44,1,no safe move,horizon,38,2,5126343324434331441202266110261656555500
+round-robin,alphabeta:depth=6,mcts:simulations=1000,44,0,no safe move,horizon,31,2,512634232244425455536201140151133
+round-robin,mcts:simulations=1000,alphabeta:depth=6,45,1,moved under,mistake,25,2,123632332236266431211445655
+round-robin,mcts:simulations=1000,alphabeta:depth=6,45,0,no safe move,horizon,34,2,123633112252233355115255616600006644
+round-robin,alphabeta:depth=6,mcts:simulations=1000,46,1,no safe move,horizon,34,2,006133313113344440100445122506666622
+round-robin,mcts:simulations=1000,alphabeta:depth=6,46,0,no safe move,horizon,32,2,0061433343446334661161141600550022
+round-robin,mcts:simulations=1000,alphabeta:depth=6,47,1,no safe move,horizon,35,2,6510323233255232342655665661110000011
+round-robin,mcts:simulations=1000,alphabeta:depth=6,47,0,no safe move,horizon,34,2,651033244334044363661104000111556622
+round-robin,mcts:simulations=1000,alphabeta:depth=6,48,1,stacked threat,horizon,33,2,64544131311335443631124026666000022
+round-robin,mcts:simulations=1000,alphabeta:depth=6,48,0,no safe move,horizon,30,2,64544355243552413333116415010166
+round-robin,alphabeta:depth=6,mcts:simulations=1000,49,1,double threat,horizon,34,2,450033314431334110100145046666665225
+round-robin,mcts:simulations=1000,alphabeta:depth=6,49,0,stacked threat,horizon,32,2,4500442332532413233445122555001111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,0,1,no safe move,horizon,34,2,636332664312441411431301006455600022
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,0,0,no safe move,horizon,34,2,636366321542422433453040100002246611
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,1,1,stacked threat,horizon,32,2,0243330223324322661644646456005111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,1,0,no safe move,horizon,37,2,024334433411311635401005555400165666622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,2,1,stacked threat,horizon,32,2,3662336366322255535522610501004444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,2,0,stacked threat,horizon,20,2,3662332332322525110444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,3,1,stacked threat,horizon,27,2,32412356442333102244636266545
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,3,0,no safe move,horizon,32,2,3241334224433662243620461660000011
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,4,1,stacked threat,horizon,23,2,4121133313310063444464522
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,4,0,no safe move,horizon,31,2,412135311334344555134050500100422
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,5,1,moved under,mistake,38,2,6046353312424435536623416555400211012100
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,5,0,no safe move,horizon,38,2,6046353223454453233522440250501111110066
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,6,1,no safe move,horizon,33,2,24565355324636642233030002255006644
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,6,0,no safe move,horizon,32,2,2456303322454334423020020666640611
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,7,1,stacked threat,horizon,33,2,41201323332211236362666611555555444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,7,0,no safe move,horizon,34,2,412035333224221030030206566666555544
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,8,1,no safe move,horizon,34,2,506534335334650366006556002222221144
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,8,0,stacked threat,horizon,26,2,5065343303355232222520661444
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,9,1,stacked threat,horizon,32,2,2340433344532322044202001066661111
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,10,1,double threat,horizon,17,2,2324225333535544431
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,10,0,double threat,horizon,17,2,2324342236544133140
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,11,1,stacked threat,horizon,32,2,5143033344511443010020553141066666
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,11,0,stacked threat,horizon,33,2,51433205335651553111301006666022244
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,12,1,stacked threat,horizon,32,2,3642434433635423224221666600005555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,12,0,double threat,horizon,27,2,36423342263661344122263560110
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,13,1,stacked threat,horizon,34,2,064043443363331004141166116655220222
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,13,0,no safe move,horizon,33,2,06403233422434114336266040050662211
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,14,1,stacked threat,horizon,24,2,05634343344304230022662555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,14,0,stacked threat,horizon,23,2,0563324535523324263662644
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,15,1,stacked threat,horizon,32,2,5665233323223355221616650056004444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,15,0,stacked threat,horizon,20,2,5665322533255332243424
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,16,1,double threat,horizon,16,2,504313335155442220
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,16,0,stacked threat,horizon,19,2,504332122030032442111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,17,1,no safe move,horizon,34,2,662153232255332335524450000011111066
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,17,0,stacked threat,horizon,38,2,6621343324431334114646650000122122060555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,18,1,no safe move,horizon,36,2,52565512233331653311225266110000446644
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,18,0,stacked threat,horizon,32,2,5256353322633225355020000066664444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,19,1,stacked threat,horizon,19,2,014113331331040023222
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,19,0,no safe move,horizon,40,2,014135334115443355322222442511500000666666
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,20,1,no safe move,horizon,32,2,1616321133236331226266215555005500
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,20,0,double threat,horizon,9,2,16163663240
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,21,1,moved under,mistake,34,2,430033443343040400666665561111551155
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,21,0,no safe move,horizon,30,2,43003343343446466600011660111122
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,22,1,no safe move,horizon,32,2,2430433322255503535202000566666611
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,22,0,stacked threat,horizon,20,2,2430332443353220200121
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,23,1,stacked threat,horizon,24,2,24253201313354444203000411
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,23,0,double threat,horizon,11,2,2425323345110
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,24,1,stacked threat,horizon,25,2,042631432243342323626466545
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,24,0,stacked threat,horizon,31,2,042631343341143436466616511500022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,25,1,no safe move,horizon,32,2,4164353344536334116664116100000022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,25,0,stacked threat,horizon,33,2,41644330223233242036260064400661151
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,26,1,stacked threat,horizon,28,2,442323223344030300142452006665
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,26,0,no safe move,horizon,31,2,442333443212262030400636664020655
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,27,1,stacked threat,horizon,30,2,04632334226366124443532204000111
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,27,0,no safe move,horizon,30,2,04632332243443204232666466000011
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,28,1,no safe move,horizon,31,2,241230131123242233430660666000644
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,28,0,no safe move,horizon,32,2,2412303332234443242040050065555511
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,29,1,no safe move,horizon,36,2,11613112454435334253535561664400000066
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,29,0,no safe move,horizon,35,2,1161323113343632261665222060555005500
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,30,1,no safe move,horizon,37,2,045233223342442304006362664001111661155
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,30,0,no safe move,horizon,38,2,0452334433256440355530400501666166222211
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,31,1,no safe move,horizon,37,2,300553334255030063656665601222221111144
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,31,0,stacked threat,horizon,38,2,3005335331101104453440414515506666662222
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,32,1,stacked threat,horizon,25,2,611033454433431304110100222
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,32,0,stacked threat,horizon,19,2,611035333050011566444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,33,1,no safe move,horizon,33,2,60563443336464344003660001111112222
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,33,0,no safe move,horizon,32,2,6056343330500556366530506111121122
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,34,1,no safe move,horizon,37,2,453612434433131141636604016600005555522
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,34,0,double threat,horizon,13,2,453633455344251
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,35,1,stacked threat,horizon,32,2,5424433323224332442500000061556161
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,36,1,no safe move,horizon,36,2,61616633451334454344311166000000555522
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,36,0,no safe move,horizon,33,2,61613113363444334640106001600542255
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,37,1,stacked threat,horizon,34,2,546323345442552336243456566600000111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,37,0,double threat,horizon,19,2,546332123224334546556
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,38,1,stacked threat,horizon,30,2,42336544636643344300000066222255
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,38,0,stacked threat,horizon,27,2,42333525355233245212500000111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,39,1,double threat,horizon,20,2,5556332444105155224331
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,39,0,stacked threat,horizon,21,2,55563433434334522240666
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,40,1,stacked threat,horizon,33,4,2024224004644202640066166555555113133
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,40,0,no safe move,horizon,32,2,2024343443322031300045422066666611
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,41,1,stacked threat,horizon,21,2,03453433430443402222525
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,41,0,stacked threat,horizon,17,2,0345334544311135522
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,42,1,double threat,horizon,5,2,2611334
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,42,0,double threat,horizon,5,2,2611340
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,43,1,no safe move,horizon,31,2,052031335322320223050055566666644
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,43,0,no safe move,horizon,31,2,052031332252322535355660066006644
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,44,1,no safe move,horizon,33,2,51263443334314611461664310026000022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,44,0,double threat,horizon,11,2,5126343323451
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,45,1,moved under,mistake,34,2,123623232233101101366266165555000544
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,45,0,no safe move,horizon,32,2,1236313310133116664444400045006622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,46,1,no safe move,horizon,36,2,00613313346166031444030061445561555522
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,46,0,stacked threat,horizon,27,2,00613331311533561665505004444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,47,1,double threat,horizon,29,2,6510334233441411436311662405020
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,47,0,no safe move,horizon,38,2,6510323033200211322110665355562665441044
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,48,1,no safe move,horizon,32,2,6454431355334344115351651100000022
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,mcts:simulations=1000,48,0,stacked threat,horizon,28,2,645433544553304030035254001122
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,49,1,no safe move,horizon,36,2,45005334344353551400346050111161666622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=4,49,0,moved under,mistake,25,2,450032343340400222343646655
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,0,1,no safe move,horizon,31,2,636333661151130044434404010016622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,0,0,stacked threat,horizon,31,2,636323322020223636600444444061111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,1,1,no safe move,horizon,34,2,024333022332432112111166556666555500
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,1,0,stacked threat,horizon,15,2,02433433422312111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,2,1,no safe move,horizon,34,2,366233636632225355551652120000440044
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,2,0,stacked threat,horizon,27,2,36623323233265562550026006111
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,3,1,no safe move,horizon,37,2,324123564344336423011461661610000022255
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,3,0,missed block,mistake,17,2,3241333442422626464
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,4,1,stacked threat,horizon,33,2,41211333133311004444666406660005522
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,4,0,no safe move,horizon,31,2,412135311334344555415534100000022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,5,0,stacked threat,horizon,19,2,604635323342442312111
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,6,1,no safe move,horizon,37,2,245653553433444303100401001151156666622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,6,0,stacked threat,horizon,27,2,24563033344422304006613225555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,7,1,no safe move,horizon,38,2,4120132332424432236413611664100000665555
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,7,0,no safe move,horizon,38,2,4120353332242230300626166600651155115544
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,8,1,no safe move,horizon,32,2,5065343353354263226602220000556644
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,8,0,stacked threat,horizon,33,2,50653433355232202230066554200116644
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,9,1,no safe move,horizon,32,2,2340433344532322020200146466606611
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,9,0,stacked threat,horizon,19,2,234032332020024544555
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,10,1,no safe move,horizon,37,2,232422533355134352255000000666444466611
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,10,0,stacked threat,horizon,23,2,2324343652333662244151515
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,11,1,stacked threat,horizon,20,2,5143033344532455244122
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,11,0,moved under,mistake,23,2,5143320533563155311444422
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,12,1,stacked threat,horizon,32,2,3642434433635324226266142600005555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,12,0,double threat,horizon,29,2,3642333424225443364660022011110
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,13,1,no safe move,horizon,34,2,064043443363300314146666002255222211
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,13,0,no safe move,horizon,35,2,0640323334354422202505544636662160055
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,14,1,stacked threat,horizon,24,2,05634343344304230022662555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,14,0,stacked threat,horizon,19,2,056332453552332411411
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,15,1,stacked threat,horizon,20,2,5665233323223255141444
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,15,0,double threat,horizon,33,2,56653225255233363430205620000661114
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,16,1,double threat,horizon,16,2,504313335155442220
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,16,0,moved under,mistake,31,2,504332122023223535355006066464144
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,17,1,stacked threat,horizon,26,2,6621532322553323355244566604
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,17,0,stacked threat,horizon,38,2,6621343324431334114646650000122122060555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,18,1,no safe move,horizon,36,2,52565513322236331011623541656644002144
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,18,0,stacked threat,horizon,25,2,525635332235355626623000111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,19,1,no safe move,horizon,32,2,0141133313341104004364646620650655
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,19,0,no safe move,horizon,32,2,0141353335355112341444401050050622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,20,1,no safe move,horizon,32,2,1616321133236331226266215555005500
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,20,0,double threat,horizon,9,2,16163663240
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,21,1,stacked threat,horizon,34,2,430033434413341006661155616614220222
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,21,0,stacked threat,horizon,35,2,4300333440300646443666515022211122255
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,22,1,stacked threat,horizon,28,2,243043332225550353520200011161
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,22,0,no safe move,horizon,32,2,2430333244422230300210446666506611
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,23,1,no safe move,horizon,37,2,242534102244233333024400001111166666655
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,23,0,double threat,horizon,11,2,2425323345110
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,24,1,stacked threat,horizon,34,2,042631432243334422535214600066605555
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,24,0,no safe move,horizon,33,2,04263134334114344636600011100556622
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,25,1,no safe move,horizon,37,2,416435334343341111000266555455100066622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,25,0,double threat,horizon,23,2,4164433022323324203655565
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,26,1,no safe move,horizon,32,2,4423222333110323121555110555606000
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,26,0,no safe move,horizon,32,2,4423333445323221202040040066666611
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,27,1,stacked threat,horizon,28,2,046323334442022534625566006111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,27,0,double threat,horizon,23,2,0463233234244552335645225
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,28,1,no safe move,horizon,37,2,241230123223114331662356644414660000055
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,28,0,no safe move,horizon,33,2,24123033322336262006601006655555511
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,29,1,stacked threat,horizon,22,2,116134203363664334100222
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,29,0,no safe move,horizon,35,2,1161323113343632261665222055506005544
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,30,1,no safe move,horizon,37,2,045233233203005565655623620662011111144
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,30,0,no safe move,horizon,34,2,045233443335622224403020011046666611
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,31,1,no safe move,horizon,34,2,300553334255030063656665622202121111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,31,0,stacked threat,horizon,17,2,3005333552263220111
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,32,1,no safe move,horizon,33,2,61103345443343130411002145505550622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,32,0,stacked threat,horizon,17,2,6110353330500162454
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,33,1,double threat,horizon,33,2,60563444336463344310016601001112525
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,33,0,moved under,mistake,29,2,6056345445433344311136101005566
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,34,1,no safe move,horizon,38,2,4536124344331131134412606666005555500022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,34,0,moved under,mistake,27,2,45363345212122443336554411266
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,35,1,stacked threat,horizon,32,2,5424433323224332442500000061556161
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,35,0,stacked threat,horizon,27,2,54243442302545655033300466666
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,36,1,no safe move,horizon,36,2,61616633451334454344311166000000555522
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,36,0,no safe move,horizon,33,2,61613113363433461664404050000142255
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,37,1,stacked threat,horizon,34,2,546323345442552336243456566600000111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,37,0,double threat,horizon,19,2,546332123224334546556
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,38,1,missed block,mistake,16,2,423365446466433221
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,38,0,stacked threat,horizon,17,2,4233353252232551444
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,39,1,no safe move,horizon,39,2,55563233332223525562446111440001144100066
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,39,0,double threat,horizon,33,2,55563433354131163511144254420022202
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,40,1,stacked threat,horizon,33,4,2024224004644202640066166555555113133
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,40,0,stacked threat,horizon,21,2,20243443223430332006565
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,41,1,no safe move,horizon,34,2,034533445443350300145511511166606022
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,41,0,no safe move,horizon,32,2,0345334535544046335050004211111122
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,42,1,double threat,horizon,5,2,2611334
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,42,0,double threat,horizon,5,2,2611340
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,43,1,stacked threat,horizon,36,2,05203133532332220110015565062566446444
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,43,0,double threat,horizon,27,2,05203133322122305003445564462
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,44,1,no safe move,horizon,33,2,51263443343344010300115555614150022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,44,0,double threat,horizon,11,2,5126343323451
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,45,1,stacked threat,horizon,32,2,1236232233260365550500655366024444
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,45,0,stacked threat,horizon,25,2,123631333110300611600444462
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,46,1,no safe move,horizon,37,2,006133133154535511200305601566664444422
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,46,0,no safe move,horizon,30,2,00613331311533155655100665006622
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,47,1,stacked threat,horizon,32,2,6510334232131122525563316661560000
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,47,0,stacked threat,horizon,35,2,6510323033200211322110325556516644644
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,48,1,no safe move,horizon,31,2,645443135533434411513115500000022
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,mcts:simulations=1000,48,0,no safe move,horizon,34,2,645442323224334330400660666220011111
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,49,1,no safe move,horizon,38,2,4500533434435355140311011451666666220022
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,alphabeta:depth=6,49,0,moved under,mistake,21,2,45003234334040022234155
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,0,1,stacked threat,horizon,30,2,63636633532255522302020060601111
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,0,0,moved under,mistake,35,2,6363663214542332103021100144412026455
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",1,1,stacked threat,horizon,35,2,0243424422131114425162666106600005533
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",1,0,stacked threat,horizon,26,2,0243334223322535655120005144
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,2,1,no safe move,horizon,32,2,3662332323321212555511616600515644
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",2,0,no safe move,horizon,30,2,36623323323220200550555566006644
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",3,1,no safe move,horizon,37,2,324156533355232253020200056066661111144
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,3,0,double threat,horizon,15,2,32413533454421251
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,4,1,stacked threat,horizon,18,2,41213533544343341252
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",4,0,no safe move,horizon,38,2,4121353334442616314660453660110000555522
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",5,1,double threat,horizon,13,2,604635334321231
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,5,0,stacked threat,horizon,27,2,60463533452121224455303240011
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,6,1,stacked threat,horizon,32,2,2456133342445663336266122424011000
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,6,0,stacked threat,horizon,29,2,2456342445103332523622411036655
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",7,1,no safe move,horizon,37,2,412035232233355253552660006666001111144
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,7,0,stacked threat,horizon,33,2,41203533344421113035464661160060555
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",8,1,no safe move,horizon,37,2,506534433433225503002212552060666644411
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,8,0,no safe move,horizon,31,2,506534330553335626222026605002611
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",9,0,no safe move,horizon,38,2,2340333042212002133020556666555511116644
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,10,1,stacked threat,horizon,28,2,232422334355433402200440006665
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,10,0,stacked threat,horizon,17,2,2324365446223664555
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,11,1,stacked threat,horizon,26,2,5143335202234332550512666444
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,12,1,stacked threat,horizon,38,2,3642434433532364666461110111005550005522
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",12,0,stacked threat,horizon,18,2,36423342233446466535
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",13,1,no safe move,horizon,33,2,06403243443353234460006610665555522
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",13,0,stacked threat,horizon,24,2,06403233422331322624466545
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,14,1,stacked threat,horizon,26,2,0563434334242204436600036555
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,14,0,moved under,mistake,17,2,0563324434334225255
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",15,1,stacked threat,horizon,19,2,566533240122336266534
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",15,0,no safe move,horizon,38,2,5665353554333321244441011100415222200066
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,16,1,no safe move,horizon,32,2,5043334453556613344511011415000022
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,16,0,stacked threat,horizon,17,2,5043321330451223404
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,17,1,missed block,mistake,20,2,6621334543233244426262
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",17,0,stacked threat,horizon,22,2,662131311433404334604222
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",18,1,no safe move,horizon,37,2,525655422321013322361130631165665000044
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,18,0,moved under,mistake,35,2,5256333535335222266050024006611111144
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,19,1,moved under,mistake,28,2,014153334544550300433545001122
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",19,0,stacked threat,horizon,34,2,014135334544335115344550001010666626
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",20,1,stacked threat,horizon,27,2,16161136622323302230004342444
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,20,0,no safe move,horizon,31,2,161636623223302332256460000440544
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,21,1,stacked threat,horizon,36,2,43003344334304040022222265566565111161
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",21,0,stacked threat,horizon,22,2,430033433044400131411222
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",22,1,stacked threat,horizon,25,2,243033442322233402644000111
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,22,0,no safe move,horizon,33,2,24303324453534304000422221066666611
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",23,1,no safe move,horizon,37,2,242522341004411500155052114254066666633
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,23,0,stacked threat,horizon,33,2,24253234331010322635444001112146665
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",24,1,no safe move,horizon,37,2,042631323333222662660000065111115555544
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",24,0,no safe move,horizon,38,2,0426313324413113400436466616150050555522
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,25,1,stacked threat,horizon,38,2,4164354351522255244011046622651100006633
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,25,0,no safe move,horizon,29,2,4164433203342221211423346666655
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,26,1,stacked threat,horizon,30,2,44233343342224435000625260006655
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",26,0,no safe move,horizon,28,2,442334433532314040000066666622
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,27,1,no safe move,horizon,36,2,04632334223313662262444400001055556655
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",27,0,no safe move,horizon,28,2,046324344335323641466066000022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",28,1,stacked threat,horizon,25,2,241230231324112243301000434
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",28,0,stacked threat,horizon,20,2,2412303242214001442333
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,29,1,stacked threat,horizon,36,2,11613112454422456552666224541506000033
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,29,0,double threat,horizon,17,2,1161311233335452446
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",30,1,double threat,horizon,35,2,0452333344456203001304646666055551221
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",30,0,stacked threat,horizon,28,2,045233433444353550460005501122
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",31,1,stacked threat,horizon,37,2,300533335365626612022262005105651111444
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",31,0,no safe move,horizon,32,2,3005335334445441155131411500006622
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",32,1,no safe move,horizon,37,2,611033543464433366116101005555056402422
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",32,0,no safe move,horizon,34,2,611030334540054433551411531504066622
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",33,1,stacked threat,horizon,19,2,605634333355635562224
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,33,0,moved under,mistake,25,2,605634343346404436600221211
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,34,1,no safe move,horizon,34,2,453612233342121152233555066115660644
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",34,0,no safe move,horizon,34,2,453633455434411535101100013450066622
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",35,1,no safe move,horizon,37,2,542454452213421112210060540150506666633
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",35,0,stacked threat,horizon,22,2,542433244322304535113626
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,36,1,stacked threat,horizon,20,2,6161664343443313502022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",36,0,stacked threat,horizon,22,2,616131133330144066300222
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",37,1,stacked threat,horizon,25,2,546323342235653352225661444
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",37,0,stacked threat,horizon,20,2,5463332334444121223121
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",38,1,no safe move,horizon,29,2,4233653322110223110342666661144
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",38,0,no safe move,horizon,30,2,42333224432622363660444000006611
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,39,1,stacked threat,horizon,20,2,5556332401446423325151
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",39,0,stacked threat,horizon,26,2,5556333334663655105116601222
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",40,1,stacked threat,horizon,33,2,20242240444402020055555111116156333
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,40,0,stacked threat,horizon,15,2,20243232422433411
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,41,1,no safe move,horizon,32,2,0345343343240453005564055011111166
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",41,0,no safe move,horizon,36,2,03453345443111341036460666060051155522
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",42,1,double threat,horizon,5,2,2611330
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,42,0,double threat,horizon,5,2,2611340
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,43,1,no safe move,horizon,32,2,0520312322116126155565666215000044
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,43,0,stacked threat,horizon,31,2,052031353356545530300102222626644
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",44,1,stacked threat,horizon,33,2,51264323223353555322611101615666444
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",44,0,stacked threat,horizon,18,2,51263433244331223121
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",45,1,no safe move,horizon,33,2,12362333224343226006006500661111144
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",45,0,no safe move,horizon,40,2,123633231611366316522244421555644400000055
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",46,1,no safe move,horizon,31,2,006133343133606600114441510446622
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,46,0,no safe move,horizon,33,2,00613331311533515550001456666226022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",47,1,double threat,horizon,27,2,65104334334344300004511151522
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,47,0,stacked threat,horizon,31,2,651031315112335055300166305660444
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",48,1,stacked threat,horizon,21,2,64544343521212245533336
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",48,0,stacked threat,horizon,28,2,645434433566334136166411110222
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,"mcts:simulations=1000,rollout=greedy",49,1,no safe move,horizon,37,2,450033314344131411234166660022622260055
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=4,49,0,no safe move,horizon,35,2,4500353335523030044424461062222666655
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",0,1,stacked threat,horizon,35,2,6363663352112202332244006600011115544
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",0,0,double threat,horizon,32,2,6363233632202022344006066055554445
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",1,1,stacked threat,horizon,35,2,0243434433532300441000111666611665522
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",1,0,no safe move,horizon,34,2,024333355446423634455511115001100022
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,2,1,stacked threat,horizon,22,2,366233232332114454544461
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,2,0,no safe move,horizon,31,2,366233232235505055300002265616611
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",3,1,double threat,horizon,27,2,32415653314423144103630554020
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,3,0,double threat,horizon,15,2,32413541334425251
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,4,1,stacked threat,horizon,18,2,41213533544343341252
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",4,0,no safe move,horizon,38,2,4121353334442616311666304541065555000022
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,5,1,no safe move,horizon,34,2,604635334153545534431411115000660022
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,5,0,stacked threat,horizon,23,2,6046353345212122443030011
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,6,1,stacked threat,horizon,32,2,2456133342445663321224636642011000
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",6,0,no safe move,horizon,38,2,2456343445505255406002212111214166006633
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",7,1,no safe move,horizon,37,2,412035232233355253552660006666001111144
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",7,0,no safe move,horizon,38,2,4120353334442111303566644116555500006622
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",8,1,double threat,horizon,27,2,50653444535355344060022266336
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",8,0,no safe move,horizon,32,2,5065343335503000315222222056666644
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,9,1,stacked threat,horizon,26,2,2340334223441332021442656565
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",9,0,no safe move,horizon,38,2,2340333042212002233100556666661111555544
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,10,1,stacked threat,horizon,28,2,232422334355433402240400006665
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,10,0,missed block,mistake,13,2,232436543441363
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,11,1,stacked threat,horizon,26,2,5143335442042301002332004411
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,11,0,double threat,horizon,19,2,514332033152242235101
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,12,1,moved under,mistake,36,2,36424344335323646664611101110055555022
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,12,0,stacked threat,horizon,27,2,36423332242122103030060665111
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",13,1,no safe move,horizon,33,2,06403243443353234460016606065555522
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,13,0,stacked threat,horizon,35,2,0640323334354420022525514530425066666
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,14,1,stacked threat,horizon,26,2,0563434334242204436600036555
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,14,0,moved under,mistake,17,2,0563324434334225255
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",15,1,no safe move,horizon,37,2,566533240122326226530300550301511116644
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,15,0,moved under,mistake,19,2,566535355403361214422
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,16,1,stacked threat,horizon,22,2,504333454422132332010011
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,16,0,double threat,horizon,21,2,50433213303004434456556
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,17,1,missed block,mistake,20,2,6621334543233244426262
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,17,0,moved under,mistake,33,2,66213131143330100636644445104005655
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",18,1,double threat,horizon,29,2,5256554223210422344663311130435
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",18,0,no safe move,horizon,32,2,5256333535255326366220200616400044
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",19,0,no safe move,horizon,32,2,0141353331153552341444461005500022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",20,1,no safe move,horizon,39,2,16161132332300336161665555550002220244444
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",20,0,no safe move,horizon,36,2,16163662231123302230352555161655000044
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,21,1,no safe move,horizon,34,2,430033434430031414660066665522222211
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",21,0,no safe move,horizon,36,2,43003334403004413646566656555501111122
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,22,1,double threat,horizon,22,2,243033432422114331020101
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,22,0,stacked threat,horizon,27,2,24303334414131114432166000022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",23,1,no safe move,horizon,33,2,24252233331043030002555205566666644
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,23,0,moved under,mistake,25,2,242532341033101122354431200
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",24,1,stacked threat,horizon,29,2,0426313233332222666111616155544
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,24,0,double threat,horizon,13,2,042631332410223
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",25,1,stacked threat,horizon,25,2,416435453344330310141121222
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,25,0,no safe move,horizon,31,2,416443320334222121143432116666600
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,26,1,stacked threat,horizon,34,2,442333433423440052220251010011666655
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",26,0,no safe move,horizon,32,2,4423343443363646666011000002222211
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",27,1,stacked threat,horizon,35,2,0463233322241363662201006116511005544
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",27,0,no safe move,horizon,28,2,046324344335323641466000006622
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",28,1,no safe move,horizon,35,2,2412302313233122434444005000655611155
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,28,0,no safe move,horizon,35,2,2412303233122300302004446665611664455
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,29,1,moved under,mistake,34,2,116134023343646634144300110220605522
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,29,0,double threat,horizon,17,2,1161311233335452446
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",30,1,double threat,horizon,35,2,0452333344426303006404666615055551221
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",30,0,stacked threat,horizon,28,2,045233433444353550460055001122
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,31,1,no safe move,horizon,38,2,3005333353665541151144446661040061225022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",31,0,no safe move,horizon,34,2,300533355535300150144110114444666622
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",32,1,stacked threat,horizon,33,2,61103354335511536366510500400214422
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",32,0,no safe move,horizon,36,2,61103010033511353356505516602222226644
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",33,1,stacked threat,horizon,33,2,60563433335560055365660010111112224
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,33,0,double threat,horizon,13,2,605634533443565
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,34,1,no safe move,horizon,32,2,4536122333432244236266660000044011
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,35,1,stacked threat,horizon,34,2,542454452213421112210064050551666633
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",35,0,no safe move,horizon,36,2,54243332544033344600000666665525522211
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",36,1,no safe move,horizon,33,2,61616643434431130343046151600220022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",36,0,stacked threat,horizon,22,2,616131133330144066300222
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,37,1,no safe move,horizon,32,2,5463233422356533512500224405010044
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",37,0,no safe move,horizon,34,2,546333312512202431552213115650666644
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",38,1,stacked threat,horizon,31,2,423365332213121123626611406065544
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,38,0,stacked threat,horizon,21,2,42333242253433452211111
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",39,1,no safe move,horizon,31,2,555632333322525523626660064000044
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,39,0,moved under,mistake,33,2,55563333546655366131011610001220244
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",40,1,no safe move,horizon,37,2,202422404445333332030200416666665555511
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,40,0,stacked threat,horizon,25,2,202432323343203006260664461
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,41,1,stacked threat,horizon,20,2,0345334454132223321505
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",41,0,no safe move,horizon,32,2,0345334535544246335054000011111122
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",42,1,double threat,horizon,5,2,2611330
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,42,0,double threat,horizon,5,2,2611340
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",43,1,no safe move,horizon,31,2,052031223302030053322555566666644
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,43,0,stacked threat,horizon,21,2,05203135335654552122100
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",44,1,stacked threat,horizon,33,2,51264323223353555322611101615666444
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",44,0,no safe move,horizon,38,2,5126343324434331441022211026615655556600
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",45,1,no safe move,horizon,31,2,123623332322565553620565660000044
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",45,0,no safe move,horizon,32,2,1236332321323625566655265500111144
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,46,1,no safe move,horizon,32,2,0061333145136166443443140100656022
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",46,0,no safe move,horizon,30,2,00613331311533155655150000666622
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,47,1,no safe move,horizon,32,2,6510433433442154551311030500541022
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,47,0,missed block,mistake,33,2,65103131511250333005663656601502242
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",48,1,stacked threat,horizon,21,2,64544343521212245533336
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",48,0,no safe move,horizon,36,2,64544556412524221126266111400655000033
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",alphabeta:depth=6,49,1,no safe move,horizon,34,2,450033331222324322156665555611116600
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,"mcts:simulations=1000,rollout=greedy",49,0,no safe move,horizon,38,2,4500353335523050044441253406666661111122
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",0,1,no safe move,horizon,40,2,636323332322022444665444555000111111550066
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",0,0,stacked threat,horizon,16,2,636333324266322021
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",1,1,stacked threat,horizon,36,2,02433333432244022200644060116655561111
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",1,0,no safe move,horizon,28,2,024333343434421540000066666622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",2,1,stacked threat,horizon,32,2,3662332323326266244444406000001111
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",3,1,no safe move,horizon,40,2,324133334621232262660444406655555500111100
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",3,0,no safe move,horizon,33,2,32413334342232562244460550505500011
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",4,0,no safe move,horizon,32,2,4121353331153553222225151066666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",5,1,no safe move,horizon,40,2,604635334521212244335543224011665500116600
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",5,0,double threat,horizon,30,2,60463533343434462120466600001221
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",6,1,no safe move,horizon,34,2,245633334342443422226160006655000611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",6,0,no safe move,horizon,34,2,245633341022333655222665655610000044
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",7,1,no safe move,horizon,40,2,412035333324435642224421600000111155556666
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",7,0,double threat,horizon,30,2,41203533323223224000006666661441
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",8,0,no safe move,horizon,32,2,5065343335355325222022100606066644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",9,1,stacked threat,horizon,38,2,2340333332224212444164116166105555550000
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",9,0,stacked threat,horizon,28,2,234033333222245444241055565611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",10,1,no safe move,horizon,32,2,2324334343322224446060660055006611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",10,0,stacked threat,horizon,15,2,23243433224353525
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",11,1,stacked threat,horizon,15,2,51433333031404222
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",11,0,stacked threat,horizon,22,2,514333333125222525521444
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",12,0,no safe move,horizon,32,2,3642333434344212222450000606606611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",14,1,stacked threat,horizon,23,2,0563333356225355412122424
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",14,0,no safe move,horizon,32,2,0563333244343442140222200606066611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",15,1,no safe move,horizon,32,2,5665333353665342212255220000006644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",15,0,no safe move,horizon,36,2,56653332323325255022110111150006066644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",16,1,no safe move,horizon,33,2,50433333321222526621550550000666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",16,0,stacked threat,horizon,34,2,504333333122222425151114444156550606
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",17,1,stacked threat,horizon,32,2,6621333354432304441455165522252616
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",17,0,no safe move,horizon,32,2,6621333334342242210626660444000011
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",18,1,double threat,horizon,31,2,525633333322552252510110111644446
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",19,1,stacked threat,horizon,31,2,014132334116336304440041010666522
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",19,0,double threat,horizon,18,2,01413533343434422221
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",20,1,stacked threat,horizon,31,2,161632332311336222211555555666444
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",20,0,stacked threat,horizon,23,2,1616323331332221211662444
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",21,0,no safe move,horizon,32,2,4300333434344522140002222066666611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",22,1,stacked threat,horizon,36,2,24303333232242420444665555000066111111
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",22,0,no safe move,horizon,32,2,2430333232322454442416000606606611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",23,1,no safe move,horizon,33,2,24253322333322106460666000550555644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",23,0,no safe move,horizon,32,2,2425343443322133224400000066666611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",24,1,stacked threat,horizon,33,2,04263133212243332244446111100655655
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",24,0,no safe move,horizon,37,2,042631323333222244444615566555111156600
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",25,1,no safe move,horizon,31,2,416443333343441200611001100666622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",25,0,no safe move,horizon,34,2,416435333434434011011515555000066622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",26,1,no safe move,horizon,40,2,442333334342446222211060001111006655555566
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",26,0,no safe move,horizon,32,2,4423333232244322441500000066666611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",27,1,no safe move,horizon,37,2,046323334343442154000006662222556655511
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",27,0,stacked threat,horizon,26,2,0463233334322446222044000111
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",28,1,stacked threat,horizon,40,2,241230333323221264400000444666555555661111
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",28,0,no safe move,horizon,32,2,2412303333322225444440000066666611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",29,1,no safe move,horizon,31,2,116132331333644222221155555500044
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",29,0,no safe move,horizon,32,2,1161343333362022222111555555666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",30,1,stacked threat,horizon,33,2,04523343334344561221041100611005522
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",30,0,no safe move,horizon,40,2,045233333523222662155511111500044400666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",31,1,no safe move,horizon,40,2,300533335344214642440222002106111155556666
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",31,0,no safe move,horizon,36,2,30053333352552222125151111000066666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",32,1,stacked threat,horizon,27,2,61103333133222451164446642525
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",33,1,stacked threat,horizon,27,2,60563453333344422114221555020
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",33,0,no safe move,horizon,38,2,6056343333312222252514601550050111066644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",34,1,no safe move,horizon,33,2,45363341565443334410110110006660622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",34,0,no safe move,horizon,32,2,4536353331312011115555060000666622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",35,1,no safe move,horizon,33,2,54243333232210322055555000066666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",35,0,no safe move,horizon,40,2,542433325232244330550520560111166666110044
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",36,1,no safe move,horizon,33,2,61613313331354522225115225500666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",36,0,no safe move,horizon,34,2,616133333434422202262656644450000011
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",37,1,no safe move,horizon,31,2,546333335622230222550550000666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",37,0,no safe move,horizon,28,2,546333312232322426060660000644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",38,1,no safe move,horizon,33,2,42333323223224155555500000066666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",38,0,no safe move,horizon,32,2,4233353233245422244400000066666611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",39,1,no safe move,horizon,32,2,5556333353634221225522000000666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",40,1,no safe move,horizon,35,2,2024332233332244414405655600111110055
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",40,0,stacked threat,horizon,35,2,2024333332322425444456000005555111111
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",41,1,no safe move,horizon,32,2,0345334333445404000111111066666622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",41,0,double threat,horizon,30,2,03453334343441400000666666122221
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",42,1,double threat,horizon,5,2,2611334
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",42,0,double threat,horizon,5,2,2611334
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",43,1,stacked threat,horizon,21,2,05203133331311516122424
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",43,0,no safe move,horizon,32,2,0520313333352225522540500066666644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",44,1,no safe move,horizon,38,2,5126343324434332441212211156665555006600
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",44,0,double threat,horizon,30,2,51263433323232242606600000661441
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",45,1,no safe move,horizon,32,2,1236332323322215555556661111006644
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",46,1,no safe move,horizon,31,2,006133335443434454555111510100022
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",46,0,no safe move,horizon,34,2,006133313113344441441050005666622622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",47,1,double threat,horizon,35,2,6510333342232322426000660066111115445
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",47,0,no safe move,horizon,38,2,6510333333242212224644445000006555566611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=center",48,1,no safe move,horizon,40,2,645443333543234402022221000111115555066666
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",48,0,no safe move,horizon,36,2,64543443356335534540111111500000666622
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",49,1,stacked threat,horizon,33,2,45003333122343022211254444500565611
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center","alphabeta:depth=6,evaluation=window",49,0,no safe move,horizon,32,2,4500333332322544644040006222666611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",0,1,stacked threat,horizon,30,2,63633322332222006666555555000144
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",0,0,no safe move,horizon,30,2,63632332223366220055500060555644
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",1,1,no safe move,horizon,40,2,024333344423225554230425550000666611111166
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",2,1,stacked threat,horizon,31,2,366233233223000202666006155555444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",2,0,stacked threat,horizon,26,2,3662332323326266260000414141
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",3,1,no safe move,horizon,38,2,3241332423224332144411116565555500000066
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",3,0,no safe move,horizon,33,2,32413233223522355551501111664444400
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",4,1,no safe move,horizon,36,2,41213521124453330232230444000066666611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",4,0,no safe move,horizon,38,2,4121353332232234250066666600001111555544
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",5,1,no safe move,horizon,34,2,604635334134144313110410000555556622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",5,0,no safe move,horizon,40,2,604635334114113344314100055566552222226600
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",6,1,stacked threat,horizon,34,2,245633434334101243422112216166656555
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",6,0,no safe move,horizon,32,2,2456333454423320242234000606660611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",7,1,no safe move,horizon,34,2,412035334223533255252051111166666644
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",7,0,double threat,horizon,27,2,41203533322023225310000544445
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",8,1,stacked threat,horizon,38,2,5065343353433444400050556111111066662222
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",9,1,no safe move,horizon,40,2,234033334222441423420166666006555555111100
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",10,1,stacked threat,horizon,15,2,23243433224353525
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",10,0,double threat,horizon,29,2,2324356532334232200055550006446
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",11,1,stacked threat,horizon,20,2,5143330304340045653626
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",11,0,no safe move,horizon,34,2,514333320221352032255455110000116644
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",12,1,stacked threat,horizon,32,2,3642334322442334262400000066665511
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",13,1,no safe move,horizon,34,2,064032334353354442156400001555111122
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",13,0,no safe move,horizon,37,2,064032333434463050066555455401111116622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",14,1,stacked threat,horizon,33,2,05633323321223002260066555550446444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",14,0,no safe move,horizon,38,2,0563333244454334400200061155556666111122
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",15,1,no safe move,horizon,37,2,566533322355335566222216640011111000044
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",15,0,no safe move,horizon,30,2,56653332322533255022506666000044
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",16,1,no safe move,horizon,38,2,5043332434434300042220220666661111655511
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",17,1,stacked threat,horizon,34,2,662133232233101532255555061116660044
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",17,0,no safe move,horizon,38,2,6621333354444211133440101005556665560022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",18,1,stacked threat,horizon,20,2,5256333523355322242444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",18,0,stacked threat,horizon,31,2,525633353523262256603526160000144
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",19,1,no safe move,horizon,32,2,0141353313144334414156600055550022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",19,0,no safe move,horizon,38,2,0141353334144131310440055566550022666622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",20,1,stacked threat,horizon,36,2,16163233231133616166555500004445422524
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",20,0,stacked threat,horizon,33,2,16163236631123313166555555444222244
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",21,1,no safe move,horizon,31,2,430033344344603421666600111110622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",21,0,no safe move,horizon,38,2,4300333044430344660665255502222211116611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",22,1,stacked threat,horizon,32,2,2430332344224332404266666600001111
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",23,1,stacked threat,horizon,25,2,242534423323300023424450511
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",23,0,no safe move,horizon,38,2,2425344233233111322414450000006611666655
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",24,1,no safe move,horizon,33,2,04263132333322624442646646111110055
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",24,0,no safe move,horizon,33,2,04263132333622326020010660655555544
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",25,1,stacked threat,horizon,21,2,41644333433421635222525
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",25,0,no safe move,horizon,38,2,4164433334011131314646006655622550550022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",26,1,stacked threat,horizon,34,2,442333322254440323111112410055565656
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",26,0,double threat,horizon,33,2,44233433422636344222110555555660110
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",27,1,no safe move,horizon,32,2,0463134334231114000441315006666622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",27,0,no safe move,horizon,30,2,04632334322443242234666660000011
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",28,0,stacked threat,horizon,31,2,241230333223322555555000010116644
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",29,1,no safe move,horizon,38,2,1161343333111034444460060006225555556622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",30,1,stacked threat,horizon,19,2,045243133434331441222
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",30,0,no safe move,horizon,32,2,0452334334433045422202206006666611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",31,1,stacked threat,horizon,19,2,300533335355122162424
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",31,0,no safe move,horizon,31,2,300533335551131166661155064000622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",32,1,no safe move,horizon,33,2,61103334331113214444422222565555500
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",32,0,no safe move,horizon,34,2,611033353533551116265504466641000022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",33,1,double threat,horizon,33,2,60563433553350663550066100111121422
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",33,0,no safe move,horizon,32,2,6056345533335626623522225610000044
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",34,1,no safe move,horizon,40,2,453635534432435455234600002222666611111100
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",34,0,no safe move,horizon,31,2,453634334241443311221112226666655
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",35,1,stacked threat,horizon,21,2,54242342333532232444515
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",35,0,no safe move,horizon,38,2,5424333252233444550114355022000066666611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",36,1,stacked threat,horizon,37,2,616133331134444344115002666655555002222
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",36,0,no safe move,horizon,36,2,61613313343466114441364600555555000022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",37,1,no safe move,horizon,37,2,546333312256553362254445600022044006611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",37,0,stacked threat,horizon,36,2,54633335222253553252001110000666664444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",38,1,no safe move,horizon,37,2,423335232555223663525166660011111000044
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",38,0,stacked threat,horizon,35,2,4233324435332222050000066444111665511
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",39,1,double threat,horizon,25,2,555653352333222623254661444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",39,0,stacked threat,horizon,34,2,555632233233253526266651610000001144
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",40,1,no safe move,horizon,37,2,202433223333224144445000001111166666655
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",40,0,stacked threat,horizon,34,2,202433223133322005555556060066646444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",41,1,no safe move,horizon,38,2,0345334443533445222066622211111515566600
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",41,0,no safe move,horizon,32,2,0345334534455343405520061111110022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",42,1,double threat,horizon,5,2,2611334
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",42,0,double threat,horizon,5,2,2611334
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",43,1,stacked threat,horizon,33,2,05203133233225502325556006411664444
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",43,0,no safe move,horizon,34,2,052031333221223356600602665544550644
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",44,1,stacked threat,horizon,39,2,51263433244313311114464555550006666002222
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",44,0,no safe move,horizon,38,2,5126343324434334224221111150066655556600
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",45,1,stacked threat,horizon,33,2,12363333114414434451166655555660022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",45,0,no safe move,horizon,36,2,12363322322336266555565500000061111144
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",46,1,stacked threat,horizon,19,2,006133133103110324222
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",46,0,no safe move,horizon,34,2,006133313113300444411445005666622622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",47,1,no safe move,horizon,37,2,651033331443114413646664216000555550022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",47,0,no safe move,horizon,34,2,651033334222123225663444644000006611
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",48,1,no safe move,horizon,31,2,645454453353334030540500111111022
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",48,0,no safe move,horizon,33,2,64544332133543441300611000110555522
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned","alphabeta:depth=6,evaluation=window",49,1,no safe move,horizon,36,2,45003343443356513441111106000555666622
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window","alphabeta:depth=6,evaluation=tuned",49,0,no safe move,horizon,38,2,4500333312222455533226565661110001106644

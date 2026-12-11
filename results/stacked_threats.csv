@@ -1,0 +1,5 @@
+games,n_games,games_with_stacked,positions,positions_with_stacked,share_of_positions
+"tuned vs window, depth 2",100,69,3281,778,0.2371
+"tuned vs window, depth 4",100,71,3267,606,0.1855
+"tuned vs window, depth 6",100,65,3493,706,0.2021
+"tuned vs window, depth 8",100,60,3581,628,0.1754

@@ -5,4 +5,5 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .DS_Store
-results/*.csv
+# downloaded with: python3 -m connect4.experiments.accuracy --download
+data/pons_eval_dataset.json

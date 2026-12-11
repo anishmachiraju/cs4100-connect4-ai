@@ -1,0 +1,14 @@
+group,loser,losses,missed win,missed block,moved under,double threat,stacked threat,no safe move,other
+round-robin,mcts:simulations=1000,118,0,1,13,24,43,37,0
+round-robin,alphabeta:depth=6,62,0,0,0,5,18,39,0
+round-robin,alphabeta:depth=4,108,0,0,0,19,45,44,0
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,41,0,0,0,3,16,22,0
+"random-rollout MCTS 1,000 vs alpha-beta",mcts:simulations=1000,130,0,2,9,22,57,40,0
+"random-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,26,0,0,0,2,3,21,0
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=4,55,0,0,0,4,25,26,0
+"greedy-rollout MCTS 1,000 vs alpha-beta","mcts:simulations=1000,rollout=greedy",90,0,4,12,11,40,23,0
+"greedy-rollout MCTS 1,000 vs alpha-beta",alphabeta:depth=6,51,0,0,0,6,12,33,0
+"window vs center, depth 6","alphabeta:depth=6,evaluation=center",63,0,0,0,8,15,40,0
+"window vs center, depth 6","alphabeta:depth=6,evaluation=window",26,0,0,0,1,9,16,0
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=window",54,0,0,0,3,17,34,0
+"tuned vs window, depth 6","alphabeta:depth=6,evaluation=tuned",38,0,0,0,4,14,20,0
