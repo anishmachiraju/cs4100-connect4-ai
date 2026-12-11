@@ -3,9 +3,11 @@ alpha-beta (window evaluation) at increasing depths.
 
     python3 -m connect4.experiments.simulations
     python3 -m connect4.experiments.simulations --sims 100 1000 --depths 2 4 --openings 10
+    python3 -m connect4.experiments.simulations --openings 100 --start 50 --name simulations_confirm
 
 Question: where (if anywhere) does MCTS catch alpha-beta?
-Writes results/simulations_games.csv, results/simulations.csv, results/simulations.png.
+Writes results/simulations_games.csv, results/simulations.csv, results/simulations.png
+(or <name>_games.csv, <name>.csv, <name>.png with --name).
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ from ..tournament import load_openings, run_matchups
 from .common import BLUES, RESULTS_DIR, default_workers, plt, print_table, save, style, write_csv
 
 
-def plot(summary: list[dict], sims: list[int], depths: list[int]):
+def plot(summary: list[dict], sims: list[int], depths: list[int], name: str = "simulations"):
     style()
     fig, ax = plt.subplots(figsize=(7, 4))
     ramp = BLUES[-len(depths):] if len(depths) <= len(BLUES) else BLUES
@@ -38,7 +40,7 @@ def plot(summary: list[dict], sims: list[int], depths: list[int]):
     ax.legend(loc="upper left", fontsize=8)
     fig.text(0.01, -0.03, "Shaded band: 95% CI over opening pairs. Dashed line = even. Alpha-beta uses the window evaluation.",
              color="#6b6b6b", fontsize=8)
-    return save(fig, "simulations.png")
+    return save(fig, f"{name}.png")
 
 
 def main(argv=None) -> int:
@@ -48,6 +50,7 @@ def main(argv=None) -> int:
     p.add_argument("--openings", type=int, default=50)
     p.add_argument("--start", type=int, default=0, help="skip this many saved openings")
     p.add_argument("--rollout", default="random", choices=["random", "greedy"])
+    p.add_argument("--name", default="simulations", help="base name of the output files")
     p.add_argument("--workers", type=int, default=default_workers())
     a = p.parse_args(argv)
 
@@ -59,9 +62,9 @@ def main(argv=None) -> int:
         row = r.summary()
         row.update({"sims": n, "depth": d})
         summary.append(row)
-    write_csv(RESULTS_DIR / "simulations_games.csv", [row for r in results for row in r.rows])
-    write_csv(RESULTS_DIR / "simulations.csv", summary)
-    fig = plot(summary, a.sims, a.depths)
+    write_csv(RESULTS_DIR / f"{a.name}_games.csv", [row for r in results for row in r.rows])
+    write_csv(RESULTS_DIR / f"{a.name}.csv", summary)
+    fig = plot(summary, a.sims, a.depths, a.name)
     print_table(summary, ["sims", "depth", "games", "a_wins", "draws", "a_losses", "a_score", "ci_low", "ci_high", "a_time", "b_time"])
     print(f"Figure: {fig}")
     return 0
