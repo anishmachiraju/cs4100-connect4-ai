@@ -60,7 +60,7 @@ def _good_rows(player: int) -> int:
     return ODD_ROWS_MASK if player == PLAYER1 else EVEN_ROWS_MASK
 
 
-def tuned(pos, player) -> float:
+def _tuned(pos, player, stacked_bonus: float) -> float:
     """Window score plus threats: an empty cell that would complete four.
 
     Threats are counted once per cell (not per window) and weighted by
@@ -91,13 +91,30 @@ def tuned(pos, player) -> float:
     score -= OTHER_THREAT * (opp_threats & ~theirs_good).bit_count()
     my_stacked = my_threats & (my_threats << 1)
     opp_stacked = opp_threats & (opp_threats << 1)
-    score += STACKED_THREAT * my_stacked.bit_count()
-    score -= STACKED_THREAT * opp_stacked.bit_count()
+    score += stacked_bonus * my_stacked.bit_count()
+    score -= stacked_bonus * opp_stacked.bit_count()
     return score
+
+
+def tuned(pos, player) -> float:
+    """Version 2, the one used everywhere else: stacked-threat bonus of 50."""
+    return _tuned(pos, player, STACKED_THREAT)
+
+
+def tuned_v1(pos, player) -> float:
+    """Version 1: threat parity only. Kept so the tuning table can be rerun."""
+    return _tuned(pos, player, 0)
+
+
+def tuned_b20(pos, player) -> float:
+    """The other bonus we tried."""
+    return _tuned(pos, player, 20)
 
 
 EVALUATIONS = {
     "center": center_count,
     "window": window_score,
     "tuned": tuned,
+    "tuned_v1": tuned_v1,
+    "tuned_b20": tuned_b20,
 }

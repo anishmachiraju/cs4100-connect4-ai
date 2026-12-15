@@ -14,22 +14,27 @@ stop at the first of these:
                      above it, so blocking the first lets the opponent win
     no safe move     every legal move lets the opponent win next move
 
-It also counts stacked threats (two threats on top of each other in one
-column, as in the tuned evaluation) in every position of the tuned vs window
-games, to see how often the stacked-threat bonus can matter.
+It also looks at stacked threats (two threats on top of each other in one
+column, as in the tuned evaluation). A stacked threat is "near" if its lower
+cell can be played within two moves (the cell is open now, or one piece below
+it is missing) and "far" otherwise. For the tuned vs window games it counts how
+often each kind is on the board and how often the side that gets one first
+goes on to win. For the round-robin losses it measures how long before the end
+the deciding stacked threat appeared.
 
     python3 -m connect4.experiments.losses
 
-Writes results/losses.csv (one row per lost game), results/losses_summary.csv
-and results/stacked_threats.csv.
+Writes results/losses.csv (one row per lost game), results/losses_summary.csv,
+results/stacked_threats.csv and results/stacked_lead.csv.
 """
 
 from __future__ import annotations
 
 import csv
 from collections import Counter
+from statistics import median
 
-from ..bitboard import BOARD_MASK, WINDOW_MASKS, Position
+from ..bitboard import BOARD_MASK, COLS, WINDOW_MASKS, Position, bit
 from .common import RESULTS_DIR, print_table, write_csv
 
 MISTAKES = ["missed win", "missed block", "moved under"]
@@ -52,7 +57,11 @@ GROUPS = [
 
 def read_games(name: str) -> list[dict]:
     with open(RESULTS_DIR / f"{name}.csv") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:                       # random rollouts are the default
+        r["a"] = r["a"].replace(",rollout=random", "")
+        r["b"] = r["b"].replace(",rollout=random", "")
+    return rows
 
 
 def opp_wins_after(pos: Position, col: int) -> bool:
@@ -117,7 +126,7 @@ def lost_games(group: str, games: str, agents: list[str]) -> list[dict]:
 
 def summarize(rows: list[dict]) -> list[dict]:
     out = []
-    keys = sorted({(r["group"], r["loser"]) for r in rows}, key=lambda k: [g[0] for g in GROUPS].index(k[0]))
+    keys = sorted({(r["group"], r["loser"]) for r in rows}, key=lambda k: ([g[0] for g in GROUPS].index(k[0]), k[1]))
     for group, loser in keys:
         mine = [r for r in rows if r["group"] == group and r["loser"] == loser]
         counts = Counter(r["category"] for r in mine)
@@ -137,31 +146,78 @@ def threat_cells(me: int, opp: int) -> int:
     return cells
 
 
-def stacked_counts() -> list[dict]:
-    """How often does either side have a stacked threat in the tuned vs window games?"""
+def stacked_threats(pos: Position, player: int) -> list[tuple[int, bool]]:
+    """(column, near?) for every stacked threat of `player`."""
+    t = threat_cells(pos.bb[player], pos.bb[3 - player])
     out = []
+    for c in range(COLS):
+        for r in range(pos.heights[c], 5):
+            if t & bit(c, r) and t & bit(c, r + 1):
+                out.append((c, r - pos.heights[c] <= 1))
+    return out
+
+
+def stacked_counts() -> list[dict]:
+    """How often are near and far stacked threats on the board, and who wins?"""
     games = [g for g in read_games("evaluation_games")
              if "evaluation=tuned" in g["a"] and "evaluation=window" in g["b"]]
+    out = []
     for depth in sorted({g["a"].split("depth=")[1].split(",")[0] for g in games}, key=int):
-        positions = with_stacked = games_with = 0
         mine = [g for g in games if g["a"].split("depth=")[1].split(",")[0] == depth]
+        positions = Counter()
+        n_positions = 0
+        in_game = Counter()
+        owner_score = {"near": [], "far": []}
         for g in mine:
             pos = Position()
-            seen = False
+            first = {}
             for col in g["opening_moves"] + g["moves"]:
                 pos.play(int(col))
-                positions += 1
-                for p in (1, 2):
-                    t = threat_cells(pos.bb[p], pos.bb[3 - p])
-                    if t & (t << 1):
-                        with_stacked += 1
-                        seen = True
-                        break
-            games_with += seen
-        out.append({"games": f"tuned vs window, depth {depth}", "n_games": len(mine),
-                    "games_with_stacked": games_with, "positions": positions,
-                    "positions_with_stacked": with_stacked,
-                    "share_of_positions": round(with_stacked / positions, 4)})
+                n_positions += 1
+                found = {p: stacked_threats(pos, p) for p in (1, 2)}
+                for kind, want in (("near", True), ("far", False)):
+                    owners = [p for p in (1, 2) if any(near == want for _, near in found[p])]
+                    positions[kind] += bool(owners)
+                    if len(owners) == 1:
+                        first.setdefault(kind, owners[0])
+                positions["any"] += bool(found[1] or found[2])
+                if found[1] or found[2]:
+                    first.setdefault("any", 0)
+            for kind, owner in first.items():
+                in_game[kind] += 1
+                if owner:
+                    w = int(g["winner"])
+                    owner_score[kind].append(0.5 if w == 0 else float(w == owner))
+        row = {"depth": depth, "games": len(mine), "positions": n_positions}
+        for kind in ("any", "near", "far"):
+            row[f"{kind}_positions"] = round(positions[kind] / n_positions, 4)
+            row[f"{kind}_games"] = round(in_game[kind] / len(mine), 3)
+        for kind in ("near", "far"):
+            row[f"{kind}_owner_score"] = round(sum(owner_score[kind]) / len(owner_score[kind]), 3)
+        out.append(row)
+    return out
+
+
+def stacked_lead(rows: list[dict]) -> list[dict]:
+    """For losses that started with a stacked threat: how many plies before the
+    loser had to answer it did that stacked threat appear?"""
+    out = []
+    for r in rows:
+        if r["group"] != "round-robin" or r["category"] != "stacked threat":
+            continue
+        pos = Position.from_moves(r["moves"][:r["ply"]])
+        winner = 3 - pos.player
+        col = next(c for c in pos.legal_moves() if pos.wins_with(c, winner))
+        row_ = pos.heights[col]
+        pair = bit(col, row_) | bit(col, row_ + 1)
+        since = r["ply"]
+        while since > 0:
+            q = Position.from_moves(r["moves"][:since - 1])
+            if threat_cells(q.bb[winner], q.bb[3 - winner]) & pair != pair:
+                break
+            since -= 1
+        out.append({"loser": r["loser"], "winner": r["winner"], "opening": r["opening"], "ply": r["ply"],
+                    "appeared": since, "lead": r["ply"] - since})
     return out
 
 
@@ -175,6 +231,13 @@ def main(argv=None) -> int:
     stacked = stacked_counts()
     write_csv(RESULTS_DIR / "stacked_threats.csv", stacked)
     print_table(stacked, list(stacked[0]))
+    lead = stacked_lead(rows)
+    write_csv(RESULTS_DIR / "stacked_lead.csv", lead)
+    print()
+    for loser in [None] + sorted({r["loser"] for r in lead}):
+        x = [r["lead"] for r in lead if loser in (None, r["loser"])]
+        print(f"deciding stacked threat, {loser or 'all losers'}: {len(x)} games, median lead {median(x)} plies, "
+              f"{sum(v <= 2 for v in x) / len(x):.0%} within 2, {sum(v <= 6 for v in x) / len(x):.0%} within 6")
     return 0
 
 

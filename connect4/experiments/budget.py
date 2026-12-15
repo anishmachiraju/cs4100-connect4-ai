@@ -2,22 +2,22 @@
 strength?
 
 Every approach plays the same opponent, alpha-beta depth 6 with the window
-evaluation, on openings 1-50:
+evaluation, on the same openings:
     alpha-beta, window evaluation, depths 2, 4, 8 (depth 6 against itself is 0.5)
     alpha-beta, center evaluation, depths 2, 4, 6, 8
     MCTS with random and with greedy rollouts, 100 to 10,000 simulations, read
-        from results/simulations.csv and results/simulations_greedy.csv
-        (same openings, same opponent)
+        from two Simulations runs on the same openings (--mcts)
 
 It also plays window at depth d against center at depth d+1. The two take
 about the same time per move, so this compares a better evaluation with one
 more ply of search at equal time.
 
     python3 -m connect4.experiments.budget
-    python3 -m connect4.experiments.budget --openings 10     # quick run
+    python3 -m connect4.experiments.budget --openings 100 --start 50 --name budget_confirm \\
+        --mcts simulations_confirm simulations_greedy_confirm
 
-Writes results/budget_games.csv, results/budget.csv, results/budget.png,
-results/evaluation_equal_time.csv.
+Run the Simulations experiment first. Writes results/<name>_games.csv,
+<name>.csv, <name>.png and <name>_equal_time.csv (name defaults to budget).
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def ab(depth: int, evaluation: str) -> str:
     return f"alphabeta:depth={depth},evaluation={evaluation}"
 
 
-def mcts_rows(name: str, label: str) -> list[dict]:
+def mcts_rows(name: str, label: str, games: int) -> list[dict]:
     """MCTS against depth 6 from an earlier Simulations run."""
     path = RESULTS_DIR / f"{name}.csv"
     if not path.exists():
@@ -45,12 +45,14 @@ def mcts_rows(name: str, label: str) -> list[dict]:
         return []
     with open(path) as f:
         rows = [r for r in csv.DictReader(f) if r["depth"] == "6"]
+    if any(int(r["games"]) != games for r in rows):
+        raise SystemExit(f"{path} has a different number of games; rerun it on the same openings")
     return [{"approach": label, "setting": f"{int(r['sims']):,}", "a_score": float(r["a_score"]),
              "ci_low": float(r["ci_low"]), "ci_high": float(r["ci_high"]), "a_time": float(r["a_time"])}
             for r in rows]
 
 
-def plot(points: list[dict]):
+def plot(points: list[dict], out: str = "budget", note: str = "Openings 1-50, 100 games per point."):
     style()
     fig, ax = plt.subplots(figsize=(7, 4.2))
     approaches = ["alpha-beta, window", "alpha-beta, center", "MCTS, random rollouts", "MCTS, greedy rollouts"]
@@ -74,22 +76,25 @@ def plot(points: list[dict]):
     ax.set_ylabel("score against alpha-beta depth 6")
     ax.set_title("Strength against time per move", loc="left")
     ax.legend(loc="upper left", fontsize=8)
-    fig.text(0.01, -0.03, "Openings 1-50, 100 games per point. Whiskers: 95% CI over opening pairs. "
+    fig.text(0.01, -0.03, note + " Whiskers: 95% CI over opening pairs. "
              "Labels: depth or simulations. Dashed line = even.", color="#6b6b6b", fontsize=8)
-    return save(fig, "budget.png")
+    return save(fig, f"{out}.png")
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Budget experiment")
     p.add_argument("--openings", type=int, default=50)
     p.add_argument("--start", type=int, default=0, help="skip this many saved openings")
+    p.add_argument("--mcts", nargs=2, default=["simulations", "simulations_greedy"],
+                   help="random-rollout and greedy-rollout Simulations results on the same openings")
+    p.add_argument("--name", default="budget", help="base name of the output files")
     p.add_argument("--workers", type=int, default=default_workers())
     a = p.parse_args(argv)
 
     vs_d6 = [(ab(d, e), OPPONENT) for e, depths in AB_POINTS for d in depths]
     equal = [(ab(d, "window"), ab(d + 1, "center")) for d in EQUAL_TIME]
     results = run_matchups(vs_d6 + equal, load_openings(a.openings, a.start), a.workers)
-    write_csv(RESULTS_DIR / "budget_games.csv", [row for r in results for row in r.rows])
+    write_csv(RESULTS_DIR / f"{a.name}_games.csv", [row for r in results for row in r.rows])
 
     points = []
     for (spec, _), r in zip(vs_d6, results):
@@ -100,19 +105,18 @@ def main(argv=None) -> int:
     d6_time = round(sum(r.summary()["b_time"] for r in results[:len(vs_d6)]) / len(vs_d6), 5)
     points.append({"approach": "alpha-beta, window", "setting": "d6", "a_score": 0.5,
                    "ci_low": 0.5, "ci_high": 0.5, "a_time": d6_time})
-    if a.start == 0 and a.openings == 50:     # the MCTS runs used openings 1-50
-        points += mcts_rows("simulations", "MCTS, random rollouts")
-        points += mcts_rows("simulations_greedy", "MCTS, greedy rollouts")
-    write_csv(RESULTS_DIR / "budget.csv", points)
+    points += mcts_rows(a.mcts[0], "MCTS, random rollouts", 2 * a.openings)
+    points += mcts_rows(a.mcts[1], "MCTS, greedy rollouts", 2 * a.openings)
+    write_csv(RESULTS_DIR / f"{a.name}.csv", points)
 
     equal_rows = []
     for (sa, sb), r in zip(equal, results[len(vs_d6):]):
         s = r.summary()
         s["pair"] = f"window d{sa.split('depth=')[1].split(',')[0]} vs center d{sb.split('depth=')[1].split(',')[0]}"
         equal_rows.append(s)
-    write_csv(RESULTS_DIR / "evaluation_equal_time.csv", equal_rows)
+    write_csv(RESULTS_DIR / f"{a.name}_equal_time.csv", equal_rows)
 
-    fig = plot(points)
+    fig = plot(points, a.name, f"Openings {a.start + 1}-{a.start + a.openings}, {2 * a.openings} games per point.")
     print_table(points, ["approach", "setting", "a_score", "ci_low", "ci_high", "a_time"])
     print()
     print_table(equal_rows, ["pair", "games", "a_wins", "draws", "a_losses", "a_score", "ci_low", "ci_high",

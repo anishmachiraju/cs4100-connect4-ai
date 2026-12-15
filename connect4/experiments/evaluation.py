@@ -6,7 +6,8 @@ with alpha-beta at equal depths.
 
 Question: does a better evaluation still matter as search gets deeper
 (Lecture 7 says it matters less; Kang et al. 2019 saw the gap grow)?
-Writes results/evaluation_games.csv, results/evaluation.csv, results/evaluation.png.
+Writes results/evaluation_games.csv, results/evaluation.csv, results/evaluation.png
+(or <name>_games.csv, <name>.csv, <name>.png with --name).
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ def spec(evaluation: str, depth: int) -> str:
     return f"alphabeta:depth={depth},evaluation={evaluation}"
 
 
-def plot(summary: list[dict], depths: list[int]):
+def plot(summary: list[dict], depths: list[int], out: str = "evaluation"):
     style()
     fig, ax = plt.subplots(figsize=(7, 4))
     width = 0.8 / len(PAIRS)
@@ -44,7 +45,7 @@ def plot(summary: list[dict], depths: list[int]):
     ax.legend(loc="upper right", ncols=3, fontsize=8)
     fig.text(0.01, -0.03, "Alpha-beta, center-first ordering. Bars: mean score over games; whiskers: 95% CI over opening pairs. Dashed line = even.",
              color="#6b6b6b", fontsize=8)
-    return save(fig, "evaluation.png")
+    return save(fig, f"{out}.png")
 
 
 def main(argv=None) -> int:
@@ -52,6 +53,7 @@ def main(argv=None) -> int:
     p.add_argument("--depths", type=int, nargs="+", default=[2, 4, 6, 8])
     p.add_argument("--openings", type=int, default=50)
     p.add_argument("--start", type=int, default=0, help="skip this many saved openings")
+    p.add_argument("--name", default="evaluation", help="base name of the output files")
     p.add_argument("--workers", type=int, default=default_workers())
     a = p.parse_args(argv)
 
@@ -63,9 +65,9 @@ def main(argv=None) -> int:
         row["depth"] = int(sa.split("depth=")[1].split(",")[0])
         row["pair"] = f"{sa.split('evaluation=')[1]} vs {sb.split('evaluation=')[1]}"
         summary.append(row)
-    write_csv(RESULTS_DIR / "evaluation_games.csv", [row for r in results for row in r.rows])
-    write_csv(RESULTS_DIR / "evaluation.csv", summary)
-    fig = plot(summary, a.depths)
+    write_csv(RESULTS_DIR / f"{a.name}_games.csv", [row for r in results for row in r.rows])
+    write_csv(RESULTS_DIR / f"{a.name}.csv", summary)
+    fig = plot(summary, a.depths, a.name)
     print_table(summary, ["depth", "pair", "games", "a_wins", "draws", "a_losses", "a_score", "ci_low", "ci_high"])
     print(f"Figure: {fig}")
     return 0
