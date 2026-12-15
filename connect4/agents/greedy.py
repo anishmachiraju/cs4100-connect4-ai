@@ -1,10 +1,17 @@
-"""Baseline: win now, otherwise block now, otherwise play randomly."""
+"""Baseline: win now, otherwise block now, otherwise play randomly.
+
+TODO:
+    1. For each valid column, try the move. If it wins, play it.
+    2. For each valid column, try the OPPONENT's move there. If it would win
+       for them, play that column to block it.
+    3. Otherwise pick a random valid column.
+"""
 
 from __future__ import annotations
 
 import random
 
-from ..bitboard import Position
+from ..game import check_win, make_move, other, valid_moves  # noqa: F401
 from .base import Agent
 
 
@@ -16,13 +23,19 @@ class GreedyAgent(Agent):
         self.rng = random.Random(seed)
 
     def get_move(self, board, player) -> int:
-        pos = Position.from_board(board)
-        moves = pos.legal_moves()
-        self.nodes += 2 * len(moves)
-        for col in moves:                        # 1. win now
-            if pos.wins_with(col, player):
+        moves = valid_moves(board)
+        opponent = other(player)
+
+        for col in moves:
+            self.nodes += 1
+            new_board = make_move(board, col, player)
+            if check_win(new_board, player):
                 return col
-        for col in moves:                        # 2. block the opponent's win
-            if pos.wins_with(col, 3 - player):
+
+        for col in moves:
+            self.nodes += 1
+            new_board = make_move(board, col, opponent)
+            if check_win(new_board, opponent):
                 return col
-        return self.rng.choice(moves)            # 3. anything
+
+        return self.rng.choice(moves)
