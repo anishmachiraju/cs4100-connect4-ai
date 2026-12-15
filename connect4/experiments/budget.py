@@ -18,6 +18,10 @@ more ply of search at equal time.
 
 Run the Simulations experiment first. Writes results/<name>_games.csv,
 <name>.csv, <name>.png and <name>_equal_time.csv (name defaults to budget).
+
+Times recorded during games include contention from the other games, so the
+figure uses the times in results/timing.csv (experiments.timing). --replot
+redraws the figure from saved results after that file changes.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ import csv
 
 from ..tournament import load_openings, run_matchups
 from .common import RESULTS_DIR, SERIES, default_workers, plt, print_table, save, style, write_csv
+from .timing import load_times
 
 OPPONENT = "alphabeta:depth=6"
 AB_POINTS = [("window", [2, 4, 8]), ("center", [2, 4, 6, 8])]
@@ -52,6 +57,22 @@ def mcts_rows(name: str, label: str, games: int) -> list[dict]:
             for r in rows]
 
 
+def use_standalone_times(points: list[dict]) -> list[dict]:
+    """Replace in-game times with the ones measured by experiments.timing."""
+    if not (RESULTS_DIR / "timing.csv").exists():
+        print("results/timing.csv not found, using in-game times")
+        return points
+    times = load_times()
+    for p in points:
+        kind, option = p["approach"].split(", ")
+        if kind == "alpha-beta":
+            spec = ab(int(p["setting"][1:]), option)
+        else:
+            spec = f"mcts:simulations={p['setting'].replace(',', '')},rollout={option.split()[0]}"
+        p["a_time"] = times[spec]
+    return points
+
+
 def plot(points: list[dict], out: str = "budget", note: str = "Openings 1-50, 100 games per point."):
     style()
     fig, ax = plt.subplots(figsize=(7, 4.2))
@@ -65,10 +86,15 @@ def plot(points: list[dict], out: str = "budget", note: str = "Openings 1-50, 10
         err = [[p["a_score"] - p["ci_low"] for p in rows], [p["ci_high"] - p["a_score"] for p in rows]]
         ax.errorbar(x, y, yerr=err, marker="o", color=color, ecolor=color, elinewidth=1, capsize=2,
                     alpha=0.95, label=name)
-        above = name in ("alpha-beta, window", "MCTS, greedy rollouts")   # keeps labels apart
-        for p in rows:
-            ax.annotate(p["setting"], (p["a_time"], p["a_score"]), xytext=(-5, 7) if above else (4, -10),
-                        textcoords="offset points", ha="right" if above else "left", fontsize=7, color="#6b6b6b")
+        for p in rows:                        # label sides chosen so they don't overlap
+            above = (name == "alpha-beta, window"
+                     or name == "MCTS, random rollouts" and p["setting"] != "10,000"
+                     or name == "MCTS, greedy rollouts" and p["setting"] in ("3,000", "10,000"))
+            center = name == "alpha-beta, center"
+            ax.annotate(p["setting"], (p["a_time"], p["a_score"]),
+                        xytext=(-5, 7) if above else (-5, -10) if center else (5, -10),
+                        textcoords="offset points", ha="right" if above or center else "left",
+                        fontsize=7, color=color)
     ax.axhline(0.5, color="#6b6b6b", linewidth=1, linestyle="--")
     ax.set_xscale("log")
     ax.set_ylim(0, 1)
@@ -89,7 +115,17 @@ def main(argv=None) -> int:
                    help="random-rollout and greedy-rollout Simulations results on the same openings")
     p.add_argument("--name", default="budget", help="base name of the output files")
     p.add_argument("--workers", type=int, default=default_workers())
+    p.add_argument("--replot", action="store_true", help="redraw the figure from <name>.csv without playing")
     a = p.parse_args(argv)
+    note = f"Openings {a.start + 1}-{a.start + a.openings}, {2 * a.openings} games per point."
+    if a.replot:
+        with open(RESULTS_DIR / f"{a.name}.csv") as f:
+            points = [{**r, **{k: float(r[k]) for k in ("a_score", "ci_low", "ci_high", "a_time")}}
+                      for r in csv.DictReader(f)]
+        use_standalone_times(points)
+        write_csv(RESULTS_DIR / f"{a.name}.csv", points)
+        print(f"Figure: {plot(points, a.name, note)}")
+        return 0
 
     vs_d6 = [(ab(d, e), OPPONENT) for e, depths in AB_POINTS for d in depths]
     equal = [(ab(d, "window"), ab(d + 1, "center")) for d in EQUAL_TIME]
@@ -107,6 +143,7 @@ def main(argv=None) -> int:
                    "ci_low": 0.5, "ci_high": 0.5, "a_time": d6_time})
     points += mcts_rows(a.mcts[0], "MCTS, random rollouts", 2 * a.openings)
     points += mcts_rows(a.mcts[1], "MCTS, greedy rollouts", 2 * a.openings)
+    use_standalone_times(points)
     write_csv(RESULTS_DIR / f"{a.name}.csv", points)
 
     equal_rows = []
@@ -116,7 +153,7 @@ def main(argv=None) -> int:
         equal_rows.append(s)
     write_csv(RESULTS_DIR / f"{a.name}_equal_time.csv", equal_rows)
 
-    fig = plot(points, a.name, f"Openings {a.start + 1}-{a.start + a.openings}, {2 * a.openings} games per point.")
+    fig = plot(points, a.name, note)
     print_table(points, ["approach", "setting", "a_score", "ci_low", "ci_high", "a_time"])
     print()
     print_table(equal_rows, ["pair", "games", "a_wins", "draws", "a_losses", "a_score", "ci_low", "ci_high",

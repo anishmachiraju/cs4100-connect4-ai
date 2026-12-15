@@ -2,6 +2,7 @@
 split of window vs center games by disagreement."""
 
 from connect4.bitboard import Position
+from connect4.experiments import equal_time
 from connect4.experiments.accuracy import keeps_result
 from connect4.experiments.disagreements import split_game
 from connect4.experiments.losses import classify, stacked_threats
@@ -51,3 +52,9 @@ def test_keeps_result():
 def test_split_is_exact():
     row = split_game((2, 0, "6363", True))      # asserts internally that the last score is the real one
     assert len(row["scores"].split()) == row["disagreements"] + 1
+
+
+def test_simulations_for_matches_measured_points():
+    times = {f"mcts:simulations={n},rollout=random": n * 1e-5 for n in equal_time.SIMS}
+    for seconds, n in ((0.001, 100), (0.002, 200), (0.01, 1000), (0.5, 50000)):
+        assert equal_time.simulations_for(seconds, "random", times) == n

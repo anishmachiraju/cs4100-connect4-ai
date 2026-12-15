@@ -1,6 +1,6 @@
 #!/bin/sh
 # Reruns every experiment in the report, in the order they depend on each other.
-# About 1.5 hours on an Apple M1 Pro. Run it on one machine so times compare.
+# About 3 hours on an Apple M1 Pro. Run it on one machine so times compare.
 set -e
 cd "$(dirname "$0")"
 run() { echo "== $*"; python3 -m "connect4.experiments.$@"; }
@@ -18,5 +18,13 @@ run budget
 run budget --openings 100 --start 50 --name budget_confirm --mcts simulations_confirm simulations_greedy_confirm
 run accuracy
 run accuracy --positions draw --name accuracy_draws
-run disagreements
+run disagreements --openings 150
 run losses
+
+# Times: one agent at a time, so close other programs for this part
+run timing
+run timing --repeats 2 --agents alphabeta:depth=10,evaluation=window
+run budget --replot
+run budget --openings 100 --start 50 --name budget_confirm --replot
+run equal_time
+run equal_time --check

@@ -12,8 +12,9 @@ value after one step. If small differences add up, it climbs step by step.
 
     python3 -m connect4.experiments.disagreements
 
-Writes results/disagreements_games.csv (one row per game) and
-results/disagreements.csv (window's mean score after k different moves).
+Writes results/disagreements_games.csv (one row per game),
+results/disagreements.csv (window's mean score after k different moves) and
+results/disagreements.png.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from statistics import mean
 from ..agents import make_agent
 from ..game import board_from_moves, current_player, make_move, winner
 from ..tournament import load_openings
-from .common import RESULTS_DIR, default_workers, print_table, write_csv
+from .common import BLUES, RESULTS_DIR, default_workers, plt, print_table, save, style, write_csv
 
 
 def score_for(player: int, result: int) -> float:
@@ -66,6 +67,23 @@ def split_game(job: tuple) -> dict:
             "scores": " ".join(str(s) for s in scores)}
 
 
+def plot(rows: list[dict], depths: list[int], openings: str, steps: int = 8):
+    style()
+    fig, ax = plt.subplots(figsize=(7, 3.4))
+    for color, d in zip(BLUES, depths):
+        paths = [[float(x) for x in r["scores"].split()] for r in rows if r["depth"] == d]
+        ax.plot(range(steps + 1), [mean(s[min(k, len(s) - 1)] for s in paths) for k in range(steps + 1)],
+                marker="o", color=color, label=f"depth {d}")
+    ax.axhline(0.5, color="#6b6b6b", linewidth=1, linestyle="--")
+    ax.set_xlabel("center's different moves played so far")
+    ax.set_ylabel("window's mean score")
+    ax.set_title("How the window evaluation's edge builds up", loc="left")
+    ax.legend(loc="lower right", fontsize=8, ncols=2)
+    fig.text(0.01, -0.08, f"{openings}, {len(paths)} games per depth. Window finishes the game for both sides "
+             "after each point.", color="#6b6b6b", fontsize=8)
+    return save(fig, "disagreements.png")
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Split the window vs center result by disagreement")
     p.add_argument("--depths", type=int, nargs="+", default=[2, 4, 6, 8])
@@ -94,6 +112,7 @@ def main(argv=None) -> int:
         summary.append(row)
     write_csv(RESULTS_DIR / "disagreements.csv", summary)
     print_table(summary, list(summary[0]))
+    print(f"Figure: {plot(rows, a.depths, f'Openings {a.start + 1}-{a.start + a.openings}')}")
     return 0
 
 

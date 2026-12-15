@@ -5,7 +5,8 @@ with alpha-beta at equal depths.
     python3 -m connect4.experiments.evaluation --depths 2 4 --openings 10
 
 Question: does a better evaluation still matter as search gets deeper
-(Lecture 7 says it matters less; Kang et al. 2019 saw the gap grow)?
+(Lecture 7 says it matters less; in Kang et al. 2019 the better
+heuristic lost at depth 2 and won more and more at depths 4 to 8)?
 Writes results/evaluation_games.csv, results/evaluation.csv, results/evaluation.png
 (or <name>_games.csv, <name>.csv, <name>.png with --name).
 """
