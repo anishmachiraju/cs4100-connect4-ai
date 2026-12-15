@@ -1,0 +1,19 @@
+approach,setting,a_score,ci_low,ci_high,a_time
+"alpha-beta, window",d2,0.2,0.1493,0.2507,0.000117
+"alpha-beta, window",d4,0.3925,0.3271,0.4579,0.000891
+"alpha-beta, window",d8,0.5975,0.536,0.659,0.07021
+"alpha-beta, center",d2,0.1425,0.1011,0.1839,3.5e-05
+"alpha-beta, center",d4,0.2225,0.1673,0.2777,0.000174
+"alpha-beta, center",d6,0.3175,0.2576,0.3774,0.001236
+"alpha-beta, center",d8,0.3825,0.3204,0.4446,0.011506
+"alpha-beta, window",d6,0.5,0.5,0.5,0.007787
+"MCTS, random rollouts",100,0.0875,0.0511,0.1239,0.00128
+"MCTS, random rollouts",300,0.2125,0.1584,0.2666,0.003714
+"MCTS, random rollouts","1,000",0.4,0.3318,0.4682,0.012436
+"MCTS, random rollouts","3,000",0.48,0.4148,0.5452,0.038593
+"MCTS, random rollouts","10,000",0.5825,0.5186,0.6464,0.1343
+"MCTS, greedy rollouts",100,0.2075,0.1577,0.2573,0.004806
+"MCTS, greedy rollouts",300,0.345,0.2856,0.4044,0.013338
+"MCTS, greedy rollouts","1,000",0.48,0.4182,0.5418,0.040788
+"MCTS, greedy rollouts","3,000",0.6475,0.5807,0.7143,0.11534
+"MCTS, greedy rollouts","10,000",0.6675,0.608,0.727,0.359217

@@ -1,0 +1,13 @@
+a,b,games,a_wins,draws,a_losses,a_score,ci_low,ci_high,a_time,b_time
+"mcts:simulations=69,rollout=random","alphabeta:depth=4,evaluation=window",200,23,0,177,0.115,0.0736,0.1564,0.00171,0.00221
+"mcts:simulations=16,rollout=greedy","alphabeta:depth=4,evaluation=window",200,6,0,194,0.03,0.0066,0.0534,0.00211,0.0018
+"mcts:simulations=16,rollout=greedy","mcts:simulations=69,rollout=random",200,42,1,157,0.2125,0.1566,0.2684,0.0021,0.00161
+"mcts:simulations=630,rollout=random","alphabeta:depth=6,evaluation=window",200,70,3,127,0.3575,0.2955,0.4195,0.01147,0.01916
+"mcts:simulations=170,rollout=greedy","alphabeta:depth=6,evaluation=window",200,58,3,139,0.2975,0.2373,0.3577,0.0134,0.01961
+"mcts:simulations=170,rollout=greedy","mcts:simulations=630,rollout=random",200,83,13,104,0.4475,0.3863,0.5087,0.01337,0.01244
+"mcts:simulations=5300,rollout=random","alphabeta:depth=8,evaluation=window",200,94,3,103,0.4775,0.4103,0.5447,0.08845,0.16377
+"mcts:simulations=1800,rollout=greedy","alphabeta:depth=8,evaluation=window",200,97,4,99,0.495,0.4312,0.5588,0.09001,0.16441
+"mcts:simulations=1800,rollout=greedy","mcts:simulations=5300,rollout=random",200,111,12,77,0.585,0.5218,0.6482,0.10309,0.09133
+"mcts:simulations=49000,rollout=random","alphabeta:depth=10,evaluation=window",200,110,2,88,0.555,0.4982,0.6118,0.93908,1.72447
+"mcts:simulations=20000,rollout=greedy","alphabeta:depth=10,evaluation=window",200,122,6,72,0.625,0.5587,0.6913,0.92485,1.87466
+"mcts:simulations=20000,rollout=greedy","mcts:simulations=49000,rollout=random",200,114,14,72,0.605,0.5537,0.6563,1.09344,1.02475

@@ -36,59 +36,50 @@ python3 -m connect4.tournament alphabeta:depth=4 random --openings 50
 
 `evaluation` is `center` (center-column count), `window` (the 69 four-cell windows, default) or `tuned` (window plus Allis-style odd/even threats and a stacked-threat bonus; see `results/tuning_log.md`). `ordered=true` (default) tries columns center-first.
 
-Search agents convert the NumPy board to a bitboard (`connect4/bitboard.py`) once per move. That makes alpha-beta at depth 8 about 0.4 s per move and MCTS about 25 µs per simulation. `tests/test_bitboard.py` checks the bitboard against `game.py` on 300 random games.
+Search agents convert the NumPy board to a bitboard (`connect4/bitboard.py`) once per move. That makes alpha-beta at depth 8 about 0.07 s per move over a game (0.4 s early on) and MCTS about 13 µs per simulation. `tests/test_bitboard.py` checks the bitboard against `game.py` on 300 random games.
 
 ## Experiments
 
-Each script writes per-game CSVs, a summary CSV and a figure to `results/` (`--name` changes the file names for `simulations` and `accuracy`). All games start from the shared openings in `data/openings.json`, each played twice with sides swapped. 95% confidence intervals are computed over opening pairs. Pass `--help` for smaller runs. `tournament`, `experiments.evaluation` and `experiments.simulations` take `--openings 100 --start 50` to run on openings 51–150, which were held back for confirmation runs. `experiments.simulations` also takes `--rollout greedy`.
+`./run_all.sh` reruns every experiment (about 3 hours on an Apple M1 Pro). Each script writes per-game CSVs, a summary CSV and, where it makes sense, a figure to `results/`. Pass `--help` for options and smaller runs.
 
-| Experiment | Command | Status |
+All games start from the shared openings in `data/openings.json`, each played twice with sides swapped. 95% confidence intervals are computed over opening pairs. Openings 1–50 were used for development and tuning. Openings 51–150 (`--openings 100 --start 50`) were held out to confirm results.
+
+| Experiment | Command (`python3 -m connect4.experiments.…`) | Output |
 |---|---|---|
-| Pruning: nodes and time, minimax vs alpha-beta (± ordering), plus the correctness check | `python3 -m connect4.experiments.pruning` | **done** |
-| First tournament: round-robin of random, greedy, alpha-beta d4/d6, MCTS 1,000 | `python3 -m connect4.experiments.round_robin` | **done** |
-| Evaluation: center vs window vs tuned at depths 2, 4, 6, 8 | `python3 -m connect4.experiments.evaluation` | **done** (rerun with tuned version 2) |
-| Simulations: MCTS 100–10,000 sims vs alpha-beta depths 2–8 | `python3 -m connect4.experiments.simulations` | **done** |
-| Accuracy: moves on [connect4-pons-eval](https://huggingface.co/datasets/davidquarel/connect4-pons-eval) solver-labeled positions | `python3 -m connect4.experiments.accuracy --download`, then without `--download` | **done** |
-| Accuracy for the final agents: tuned d2/d4/d6, window d8, MCTS 10,000, greedy-rollout MCTS 1,000 | `python3 -m connect4.experiments.accuracy --name accuracy_final --agents ...` | **done** (`results/accuracy_final.csv`) |
-| Simulations on the held-back openings 51–150 (random rollouts) | `python3 -m connect4.experiments.simulations --openings 100 --start 50 --name simulations_confirm` | **done** |
-| Budget: every approach against alpha-beta d6, plotted against time per move; window d vs center d+1 | `python3 -m connect4.experiments.budget` | **done** (`results/budget.png`) |
-| Lost-game analysis: first mistake or horizon loss in every lost game; stacked-threat counts | `python3 -m connect4.experiments.losses` | **done** (`results/losses_summary.csv`) |
-| Improvement round 1: stacked-threat bonus in `tuned`, then confirmation on openings 51–150 | `python3 -m connect4.experiments.evaluation --depths 4 6` | **done** (negative result, `results/tuning_log.md`) |
-| Improvement round 2: greedy MCTS rollouts, then confirmation on openings 51–150 and the full Simulations grid | `python3 -m connect4.experiments.simulations --rollout greedy` | **done** (`results/rollout_log.md`) |
+| Pruning: nodes and time, minimax vs alpha-beta (± ordering), plus the correctness check | `pruning` | `pruning_summary.csv` |
+| Round robin: random, greedy, alpha-beta d4/d6, MCTS 1,000 | `round_robin` | `round_robin.csv` |
+| Evaluation: center vs window vs tuned at depths 2, 4, 6, 8 | `evaluation` | `evaluation.csv`, `evaluation_confirm.csv` |
+| Improvement rounds: stacked-threat bonus, greedy rollouts | `improvements` | `improvements.csv`, `tuning_log.md`, `rollout_log.md` |
+| Simulations: MCTS 100–10,000 vs alpha-beta d2–d8 | `simulations` (`--rollout greedy`) | `simulations*.csv` |
+| Budget: every approach against alpha-beta d6, by time per move; window d vs center d+1 | `budget` | `budget*.csv`, `budget_confirm.png` |
+| Accuracy on [connect4-pons-eval](https://huggingface.co/datasets/davidquarel/connect4-pons-eval) solver-labeled positions | `accuracy --download` once, then `accuracy` (`--positions draw`) | `accuracy.csv`, `accuracy_draws.csv` |
+| Disagreements: how window's edge over center builds up in a game | `disagreements --openings 150` | `disagreements.csv` |
+| Lost games: first cause of every loss, stacked-threat counts | `losses` | `losses_summary.csv`, `stacked_threats.csv` |
+| Timing: every agent on its own. Run it with nothing else running | `timing` | `timing.csv` |
+| Equal time: alpha-beta vs MCTS with matching time per move | `equal_time` | `equal_time.csv` |
 
 ### Results
 
-**Pruning** (20 positions, window evaluation): alpha-beta returned the same root value as minimax on every position at depths 1–6, and the same move with center-first ordering. Mean nodes per move:
+Scores: win = 1, draw = 0.5, loss = 0, so 0.5 is even. Games are on the held-out openings 51–150 (200 per matchup) unless noted. Times are from `timing.csv` (one agent at a time, Apple M1 Pro, Python 3.11).
 
-| Depth | Minimax | Alpha-beta, left-to-right | Alpha-beta, center-first |
+**Equal time per move** (`equal_time.csv`): alpha-beta wins short moves, the two are even at about 0.07 s, and MCTS with greedy rollouts is ahead at 0.7 s.
+
+| Time per move | Alpha-beta | MCTS, random rollouts | MCTS, greedy rollouts |
 |---|---|---|---|
-| 4 | 2,613 | 722 | 378 |
-| 6 | 117,350 | 12,863 | 5,609 |
-| 8 | – | 209,168 | 89,711 |
+| 0.001 s | depth 4 | 0.115 | 0.03 |
+| 0.008 s | depth 6 | 0.358 | 0.298 |
+| 0.07 s | depth 8 | 0.478 | 0.495 |
+| 0.7 s | depth 10 | 0.555 (CI 0.50–0.61) | 0.625 (CI 0.56–0.69) |
 
-Minimax grows by about 6.7× per ply, close to the branching factor of 7. Center-first alpha-beta grows by about 3.3–4.5× (alternating between odd and even depths), so at depth 6 it searches 21× fewer nodes than minimax.
+**Evaluation**: window beats center 0.66–0.73 at every depth from 2 to 8, and still 0.64–0.69 when center searches one ply deeper. Center's first different move does not decide the game; window's edge builds up over about six of them (`disagreements.png`).
 
-**First tournament** (100 games per pair): mean score against the field was alpha-beta d6 0.834, alpha-beta d4 0.718, MCTS 1,000 0.691, greedy 0.235, random 0.022. Alpha-beta d4 vs MCTS 1,000 was 0.565 (95% CI 0.47–0.66), so too close to call yet.
+**Improvement rounds**: the stacked-threat bonus did not beat window (0.47 at depth 4, 0.545 at depth 6). Greedy rollouts beat random rollouts at 1,000 simulations (0.715), and at equal time from about 0.07 s per move (0.585 at 0.07 s, 0.605 at 0.7 s).
 
-**Evaluation** (100 games per cell): window beat center 0.65–0.69 at every depth from 2 to 8, so the gap does not shrink with depth in games. The first tuned version (odd/even threats only) vs window was 0.49, 0.47, 0.49 and 0.59 (CI 0.50–0.67) at depths 2, 4, 6 and 8.
+**Accuracy** (5,837 won positions; a random move keeps the win 37% of the time): alpha-beta d2/d4/d6/d8 with window 0.88/0.91/0.91/0.92, with center d2/d4/d6 0.82/0.86/0.88; MCTS 100/1,000/10,000 0.85/0.92/0.93; MCTS 1,000 with greedy rollouts 0.94. On the 868 drawn positions (`accuracy_draws.csv`) the best agents keep the draw about 80% of the time.
 
-**Simulations** (100 games per cell): MCTS 3,000 beats alpha-beta d2 and d4, and MCTS 10,000 is even with d6 (0.51), but needs about 10× the time per move. At roughly equal time per move, MCTS scores 0.12 vs d4, 0.27 vs d6 and 0.44 vs d8.
+**Lost games** (round robin): alpha-beta never missed a win, missed a block or moved under a threat; MCTS 1,000 did in 14 of its 118 losses. Every other loss started with a double threat (48), a stacked threat (106) or no safe move (120).
 
-**Accuracy** (5,837 solver-labeled winning positions; a random move keeps the win 37% of the time): alpha-beta d2/d4/d6 with window 0.88/0.91/0.91, with center 0.82/0.86/0.88; MCTS 100/300/1,000/3,000 0.85/0.89/0.92/0.93. Every agent is weakest in the opening (plies 2–12).
-
-**Accuracy, final agents**: tuned d2/d4/d6 0.89/0.92/0.92, window d8 0.92, MCTS 10,000 0.93, greedy-rollout MCTS 1,000 0.94 (the most accurate agent).
-
-**Simulations on openings 51–150** (random rollouts, 200 games per cell): MCTS 10,000 beats d6 (0.58, CI 0.52–0.65) and is even with d8 (0.55, CI 0.49–0.61) at about the same time per move. At smaller matched budgets alpha-beta still wins (MCTS 100 vs d4 0.12, MCTS 1,000 vs d6 0.40).
-
-**Budget** (`results/budget.png`, every approach against alpha-beta d6): at up to about 0.02 s per move alpha-beta with window is clearly strongest; around 0.1–0.15 s per move window d8 (0.555), random MCTS 10,000 (0.51) and greedy MCTS 3,000 (0.54) are even. Center at depth 8 (0.355) is weaker than window at depth 6 while taking more time, and window at depth d beats center at depth d+1 (0.665, 0.615, 0.665 for d = 2, 4, 6).
-
-**Lost games** (`results/losses_summary.csv`): in the round-robin, alpha-beta never missed a win, missed a block or moved under a threat; MCTS 1,000 did in 14 of its 118 losses. Every other loss started with a double threat (48), a stacked threat (106) or no safe move (120). One side has a stacked threat in about 20% of positions of the tuned vs window games (`results/stacked_threats.csv`).
-
-**Evaluation with tuned version 2** (rerun, 100 games per cell): tuned vs window was 0.505, 0.515, 0.58 and 0.56 at depths 2, 4, 6 and 8; every CI includes 0.5.
-
-**Tuned evaluation, round 1** (stacked-threat bonus): not better than window. On the held-back openings 51–150 (200 games) tuned scored 0.47 (CI 0.41–0.53) at depth 4 and 0.545 (CI 0.48–0.61) at depth 6, so we report it as a negative result.
-
-**Greedy rollouts, round 2**: much stronger per simulation (0.715 against random rollouts at 1,000 simulations on openings 51–150) but about 4× slower, so even at equal time (0.51). On the same openings, greedy rollouts raise MCTS 1,000 from 0.445 to 0.598 against alpha-beta depth 4. Across the full Simulations grid, greedy MCTS 10,000 beats depth 6 (0.64, CI 0.55–0.73) but not clearly depth 8 (0.56, CI 0.46–0.66).
+**Pruning** (20 positions): alpha-beta returned the same value as minimax everywhere at depths 1–6, and searched 21× fewer nodes at depth 6 (5,609 against 117,350).
 
 ## Layout
 
@@ -101,8 +92,8 @@ connect4/
   play.py            interactive terminal game
   tournament.py      openings, matchups (parallel), CIs over opening pairs, CSV output
   agents/            base.py (interface), human, random, greedy, minimax, alphabeta, mcts
-  experiments/       pruning, round_robin, evaluation, simulations, accuracy, budget, losses
-data/openings.json   200 saved 4-ply openings (experiments use the first 50; 51–150 for confirmation runs)
+  experiments/       one script per experiment (see the table above)
+data/openings.json   200 saved 4-ply openings (1–50 for development, 51–150 held out)
 results/             CSVs and figures; tuning_log.md and rollout_log.md record the improvement rounds
 tests/               engine, bitboard, sanity positions, alpha-beta == minimax
 ```

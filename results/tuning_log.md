@@ -20,3 +20,12 @@ at depth 6 on both sets of openings but not significantly.
 `python3 -m connect4.experiments.evaluation` with the stacked bonus of 50 (openings 1–50, 100 games per cell).
 Window vs center is unchanged. Tuned vs window: depth 2 0.505 (0.41–0.60), depth 4 0.515 (0.43–0.60),
 depth 6 0.58 (0.48–0.68), depth 8 0.56 (0.47–0.65). Every CI includes 0.5, so the decision above stands.
+
+## Final numbers (12/15)
+
+The final report uses the rerun of every round from tag `final-runs` on one laptop: `improvements.csv`.
+The scores are the same as above. Version 1 and the bonus of 20 were also played on openings 51–150, and
+neither beat window there.
+
+Correction: stacked threats are not rare. In the tuned vs window games one side has one in 18–24% of the
+positions (`stacked_threats.csv`), and they started 106 of the 288 round-robin losses (`losses_summary.csv`).

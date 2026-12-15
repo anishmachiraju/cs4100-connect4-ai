@@ -1,0 +1,4 @@
+a,b,games,a_wins,draws,a_losses,a_score,ci_low,ci_high,a_time,b_time,pair
+"alphabeta:depth=2,evaluation=window","alphabeta:depth=3,evaluation=center",200,129,7,64,0.6625,0.5985,0.7265,0.00016,0.00013,window d2 vs center d3
+"alphabeta:depth=4,evaluation=window","alphabeta:depth=5,evaluation=center",200,118,18,64,0.635,0.577,0.693,0.00156,0.00094,window d4 vs center d5
+"alphabeta:depth=6,evaluation=window","alphabeta:depth=7,evaluation=center",200,131,14,55,0.69,0.6329,0.7471,0.01455,0.00779,window d6 vs center d7

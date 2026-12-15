@@ -1,0 +1,13 @@
+a,b,positions,a_seconds,b_seconds,b_over_a
+"mcts:simulations=69,rollout=random","alphabeta:depth=4,evaluation=window",100,0.001175,0.001165,0.99
+"mcts:simulations=16,rollout=greedy","alphabeta:depth=4,evaluation=window",100,0.001516,0.001461,0.96
+"mcts:simulations=16,rollout=greedy","mcts:simulations=69,rollout=random",100,0.001684,0.00123,0.73
+"mcts:simulations=630,rollout=random","alphabeta:depth=6,evaluation=window",100,0.008673,0.011277,1.3
+"mcts:simulations=170,rollout=greedy","alphabeta:depth=6,evaluation=window",100,0.009723,0.018095,1.86
+"mcts:simulations=170,rollout=greedy","mcts:simulations=630,rollout=random",100,0.009143,0.009604,1.05
+"mcts:simulations=5300,rollout=random","alphabeta:depth=8,evaluation=window",100,0.076827,0.138744,1.81
+"mcts:simulations=1800,rollout=greedy","alphabeta:depth=8,evaluation=window",100,0.081951,0.085603,1.04
+"mcts:simulations=1800,rollout=greedy","mcts:simulations=5300,rollout=random",100,0.084992,0.077351,0.91
+"mcts:simulations=49000,rollout=random","alphabeta:depth=10,evaluation=window",100,0.70371,0.66487,0.94
+"mcts:simulations=20000,rollout=greedy","alphabeta:depth=10,evaluation=window",100,0.644028,1.003878,1.56
+"mcts:simulations=20000,rollout=greedy","mcts:simulations=49000,rollout=random",100,0.798733,0.824911,1.03

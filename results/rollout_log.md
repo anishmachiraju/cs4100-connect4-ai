@@ -59,3 +59,10 @@ Average time per move (greedy rollouts): 100 sims ≈ 0.008 s, 300 ≈ 0.02 s, 1
   against depth 6 on openings 1–50, but 0.40 on openings 51–150.
 - A quick 10-opening test (20 games) against random-rollout MCTS 1,000 gave 0.825;
   the full 100-game run gave 0.615, so small runs can mislead.
+
+## Final numbers (12/15)
+
+The final report uses the rerun from tag `final-runs` on one laptop (`improvements.csv`,
+`simulations_greedy.csv`, `simulations_greedy_confirm.csv`). The scores are the same as above. The times above
+came from two laptops and include contention between parallel games. `timing.csv` has the times measured with
+one agent running at a time, and `equal_time.csv` has matches where both agents take the same time per move.
